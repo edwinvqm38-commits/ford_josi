@@ -1066,8 +1066,7 @@ details{border-radius:14px}
   header.top{justify-content:space-between}
   main.fit{overflow:hidden;display:flex;flex-direction:column;padding-bottom:8px}
   main.fit .live,main.fit .live.has-sim{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"score" "gauge" "tiles"!important;gap:8px}
-  .sim-panel,.trip-card{display:none!important}
-  .effort-card{display:block!important;padding:6px 12px}.effort-card .effort-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .effort-card .effort-grid{grid-template-columns:1fr 1fr;gap:12px}
   .effort-card .card-h{font-size:10.5px;margin:0 0 3px;letter-spacing:.4px;flex-wrap:wrap;gap:4px}.effort-card .card-h .ic2{width:14px;height:14px}.effort-card .sub,.effort-card .bar-legend{display:none}.effort-card .bar{height:11px}.effort-card .chip{font-size:11px;padding:1px 7px}
   main.fit .live,main.fit .live.has-sim{grid-template-rows:minmax(0,1fr) auto auto auto;grid-template-areas:"score" "gauge" "effort" "tiles"!important}
   .score-card{min-height:0}.josi-stage{min-height:0}
@@ -1076,7 +1075,6 @@ details{border-radius:14px}
   .gauge-card{padding:6px 12px}.gauge-card .card-h{font-size:11px;margin:0}.gauge-sub{display:none}
   .gauge-card #gauge{flex:none;min-height:0;height:min(19vh,150px)}
   .tiles{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:8px}
-  .tiles .tile:nth-child(n+3){display:none}
   .tile{min-height:64px;padding:6px 12px}.tile .v{font-size:34px}
   .coach{margin:0 0 8px;min-height:36px}
 }
@@ -1264,7 +1262,7 @@ body{background:radial-gradient(900px 520px at 10% -12%,rgba(46,118,178,.34) 0%,
 }
 /* modo noche automático: más tenue y cálido, menos brillo */
 body.night{filter:brightness(.82) saturate(.9)}
-body.night:not([data-theme=luxury]):not([data-theme=sport]){--accent:#6fb8e6;--ink:#dde6ee;--ink2:#a2b0be}
+body.night[data-theme=estandar]{--accent:#6fb8e6;--ink:#dde6ee;--ink2:#a2b0be}
 body.night .josi-car,body.night .hero img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}
 
 /* ===== Visual 4 · instrumentos: superficies quietas, un solo acento, el movimiento vive en el escenario de Josi ===== */
@@ -1276,13 +1274,13 @@ body{background:radial-gradient(1100px 520px at 50% -18%,rgba(var(--tint),.30) 0
 .tile .v,#gVal{text-shadow:none;color:var(--ink-num)}
 .num,.tile .v,#gVal,.stat .v,.kpi .v,.gauge-sub b,.josi-foot b{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
 .tile .t{color:var(--lbl);font-weight:500;letter-spacing:0;font-size:12.5px}
-.tile .t .ic2,.tile:nth-child(n) .t .ic2{color:#6d8aa5!important;filter:none;width:16px;height:16px;stroke-width:1.75}
+.tile .t .ic2,.tile:nth-child(n) .t .ic2{color:var(--accent)!important;opacity:.85;filter:none;width:16px;height:16px;stroke-width:1.75}
 .tile .u{color:#7f93a6;font-weight:500;font-size:12px;margin-left:5px;letter-spacing:0}
 .tile>div{display:flex;align-items:baseline;justify-content:center}
 .meter{width:100%;height:3px;border-radius:2px;margin:6px 0 0;background:rgba(255,255,255,.06)}
 .meter b{box-shadow:none;border-radius:2px;background:rgb(var(--tone))}
 .card-h{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600;color:#c3d1de}
-.card-h .ic2,.effort-card .card-h .ic2{color:#6fb9ee;filter:none;stroke-width:1.75}
+.card-h .ic2,.effort-card .card-h .ic2{color:var(--accent);filter:none;stroke-width:1.75}
 .card-h small{color:var(--lbl)}
 .sub{color:#8497a9}
 .stat .lbl,.gauge-sub .lbl,.josi-foot .lbl{color:var(--lbl)}
@@ -1296,9 +1294,9 @@ body{background:radial-gradient(1100px 520px at 50% -18%,rgba(var(--tint),.30) 0
 .btn.stop{background:#3a1717;border-color:rgba(248,113,113,.35)}
 header.top .btn{min-height:46px;min-width:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding-top:0;padding-bottom:0}
 header.top .btn svg{margin:0!important;width:20px;height:20px;stroke-width:1.75;vertical-align:0}
-.pill{background:#18212b;border:1px solid rgba(255,255,255,.09)}
+.pill{background:var(--c2);border:1px solid rgba(255,255,255,.09)}
 .chips .chip{background:transparent}
-.coach{background:#121921;border:1px solid var(--line);box-shadow:none;border-radius:var(--r2)}
+.coach{background:var(--c3);border:1px solid var(--line);box-shadow:none;border-radius:var(--r2)}
 .seg{background:#0e141b;border:1px solid var(--line)}.seg button.on{background:var(--accent);color:var(--on-acc)}
 nav.tabs{background:rgba(10,14,20,.94);border-top:1px solid var(--line)}
 nav.tabs button{color:#7f93a6}nav.tabs button.on{color:#e6f3fd}
@@ -1445,6 +1443,147 @@ body.brand-custom .car-thumb{height:34px;width:auto;max-width:150px;object-fit:c
 body.idle #markBtn,body.idle #tripBtn,body.idle #chips,body.idle #tripClock{display:none!important}
 .brandrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 .brandrow .prev{width:84px;height:48px;border-radius:10px;background:#0b1017 center/cover no-repeat;border:1px solid var(--line)}
+/* ===== Bloque 11 · celular como cuadro de instrumentos, inicio con voz, barra flotante ===== */
+/* interruptores en vez de casillas */
+.form .f input[type=checkbox],#logPoll{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;margin:0;justify-self:end;flex:none;position:relative;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid var(--line);transition:background .25s,border-color .25s}
+.form .f input[type=checkbox]::after,#logPoll::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#c9d0d8;box-shadow:0 2px 6px rgba(0,0,0,.5);transition:transform .28s cubic-bezier(.22,.9,.3,1.15),background .25s}
+.form .f input[type=checkbox]:checked,#logPoll:checked{background:rgba(var(--acc),.9);border-color:transparent}
+.form .f input[type=checkbox]:checked::after,#logPoll:checked::after{transform:translateX(20px);background:#fff}
+.form .f input[type=checkbox]:focus-visible,#logPoll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.form .f:has(>input[type=checkbox]){grid-template-columns:1fr auto}
+.josi-card{background:radial-gradient(90% 60% at 50% 100%,rgba(var(--jc),.12),transparent 70%),linear-gradient(180deg,var(--c2),var(--c3))}
+/* inicio */
+.hero{grid-template-areas:"st hd" "st sd";grid-template-rows:auto auto;align-content:center;gap:10px 26px}
+.hero-head{grid-area:hd}.hero-stage{grid-area:st;position:relative;align-self:center;min-width:0}.hero-side{grid-area:sd;display:flex;flex-direction:column;gap:12px;min-width:0}
+.hero-date{display:block;font:600 12.5px var(--fnt);letter-spacing:.12em;text-transform:uppercase;color:var(--lbl);margin-bottom:4px}
+.hero h1{font-size:clamp(28px,4.4vw,42px);line-height:1.08;margin:0}
+.hero-stage::after{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:min(92%,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 225deg,rgba(var(--acc),0),rgba(var(--acc),.75) 90deg,rgba(var(--acc),.12) 200deg,rgba(var(--acc),0) 270deg,transparent 270deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
+.hero-stage::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;bottom:0;background:radial-gradient(48% 46% at 50% 46%,rgba(var(--acc),.2),transparent 72%)}
+.hero-voice{--jc:var(--acc);position:relative;display:flex;align-items:center;gap:12px;min-height:76px;padding:10px 12px 10px 16px;border-radius:22px;border:1px solid rgba(var(--acc),.28);overflow:hidden;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+.hero-voice canvas{position:absolute;left:46%;top:0;width:calc(54% - 66px);height:100%;opacity:.8;pointer-events:none;transition:opacity .4s}
+.hero-voice.act canvas{left:0;width:100%;opacity:.3}
+.hv-t{position:relative;flex:1;min-width:0}
+.hv-t small{display:flex;align-items:center;gap:7px;font:600 11.5px var(--fnt);letter-spacing:.08em;text-transform:uppercase;color:var(--lbl)}
+.hv-t small i{background:rgb(var(--acc))!important;color:rgb(var(--acc))!important;width:8px;height:8px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.hv-t b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font:500 16.5px/1.3 var(--fnt);color:var(--ink);margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hv-mic{position:relative;flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:var(--on-acc);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 46%),rgb(var(--acc));box-shadow:0 6px 20px -4px rgba(var(--acc),.7)}
+.hv-mic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero-asks{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.hero-asks::-webkit-scrollbar,.sec-nav::-webkit-scrollbar{display:none}
+.hero-asks button{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--ink2);font:500 14px var(--fnt);cursor:pointer}
+.hero-cta .btn{flex:1 1 0;justify-content:center;display:inline-flex;align-items:center;max-width:none;height:52px!important;border-radius:17px!important;white-space:nowrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,var(--c2),var(--c3))}
+.hero-stats>div{padding:11px 12px;min-width:0;text-align:center}.hero-stats>div+div{border-left:1px solid var(--line)}
+.hero-stats .lbl{display:block;font-size:11px;letter-spacing:.05em;color:var(--lbl);white-space:nowrap}
+.hero-stats b{display:block;font:600 21px/1.2 var(--fnum);color:var(--ink-num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hero-stats b small{font:500 12px var(--fnt);color:var(--lbl);margin-left:3px}
+@media (max-width:1000px) and (max-height:600px) and (orientation:landscape){.hero-date,.hero-asks{display:none}.hero-side{gap:7px}.hero h1{font-size:25px}.hero-voice{min-height:56px;padding:6px 10px}.hv-mic{width:42px;height:42px}.hv-t b{-webkit-line-clamp:2;font-size:15px}.hero-cta .btn{height:44px!important}.hero-stats>div{padding:6px 8px}.hero-stats b{font-size:18px}}
+@media (max-height:460px) and (orientation:landscape){.hero-stats{display:none}}
+@media (max-width:1000px) and (max-height:600px) and (orientation:landscape){#tripBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:0!important}nav.tabs button{justify-content:center!important;gap:8px!important;text-align:left}nav.tabs button svg{margin:0!important;flex:none}#tGearU,#tBoostU{display:none}.tiles .tile .t{letter-spacing:0;font-size:10.5px}.hero{align-content:center;padding-top:2px}.hero-head{align-self:end}}
+/* aviso para abrir la ruta en Maps */
+#extCard{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));width:min(560px,calc(100vw - 20px));display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:20px;background:var(--c1);border:1px solid rgba(var(--acc),.4);box-shadow:0 20px 44px -12px #000;animation:upIn .35s cubic-bezier(.22,.9,.3,1)}
+#extCard>div{flex:1;min-width:0}#extCard b,#extCard div span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#extCard div span{font-size:13px;color:var(--lbl)}
+#extCard .ec-i svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.75}#extCard a{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}#extCard .btn.icon svg{fill:none;stroke:currentColor}
+@keyframes upIn{from{opacity:0;transform:translate(-50%,24px)}}
+/* salud del auto */
+.health{grid-column:1/-1}.health-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hx{--tn:var(--accent);display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0}
+.hx.good{--tn:var(--good2)}.hx.warn{--tn:#f0b446}.hx.crit{--tn:#ff7a70}
+.hx i{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--tn);background:color-mix(in srgb,var(--tn) 15%,transparent)}
+.hx i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.hx span{display:block;font-size:12.5px;color:var(--lbl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hx b{display:block;font:600 19px/1.15 var(--fnum);color:var(--ink-num);white-space:nowrap}
+body{--good2:#5fd39a}
+/* puntaje como anillo en la lista de viajes */
+.item .r1{align-items:center}.item .sc[style*="--p"]{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 15px var(--fnum);background:radial-gradient(closest-side,var(--c3) calc(100% - 4px),transparent calc(100% - 3px)),conic-gradient(currentColor calc(var(--p)*1%),rgba(255,255,255,.09) 0)}
+.item{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px}.item.on{background:rgba(var(--acc),.1);border-color:rgba(var(--acc),.5)}
+.kpi,.tipc{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:15px}
+.empty .e-i{width:84px;height:84px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;color:var(--accent);background:radial-gradient(circle at 50% 0,rgba(var(--acc),.28),rgba(var(--acc),.06));border:1px solid rgba(var(--acc),.3)}.empty .e-i svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.opt h3{display:flex;align-items:center;gap:10px}.opt h3 .ic2{width:36px;height:36px;padding:8px;border-radius:12px;color:var(--accent);background:rgba(var(--acc),.13);fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pg-h,.sec-nav,#orbBtn,#setBtn{display:none}
+.badge.auto{color:var(--accent);background:rgba(var(--acc),.14);margin-left:6px;white-space:nowrap}
+.f .rm{height:36px!important;min-height:36px!important}
+@media (max-width:900px){
+  .sec-nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:5;margin:0 -10px 10px;padding:6px 10px 10px;background:linear-gradient(180deg,var(--bg1) 78%,transparent)}
+  .sec-nav button{flex:none;height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--ink2);font:600 14px var(--fnt);cursor:pointer}
+  .sec-nav button.on{background:rgb(var(--acc));color:var(--on-acc);border-color:transparent}
+  .grid2.sec>*{display:none}.grid2.sec>.sec-on{display:block}
+}
+@media (max-width:640px){
+  .health-g{grid-template-columns:1fr 1fr;gap:8px}.hx{padding:10px;gap:9px}.hx i{width:36px;height:36px}
+  .pg-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:8px 4px 12px}.pg-h h1{margin:0;font:700 31px/1 var(--fnum);letter-spacing:.01em}.pg-h span{color:var(--lbl);font-size:13.5px;text-align:right}
+  .card{border-radius:22px}
+  /* cabecera */
+  header.top{gap:7px!important}header.top .btn{min-height:44px;min-width:44px}
+  #talkBtn{display:none}#setBtn{display:grid!important}#setBtn svg{fill:none;stroke:currentColor}
+  #setBtn.on{color:var(--accent);border-color:rgba(var(--acc),.5)}
+  body.idle .brand,body.brand-custom.idle .brand{display:flex!important;align-items:center;margin-right:auto}body.idle:not(.brand-custom) .brand .car-thumb{display:none}
+  body.idle .brand b{font:700 21px var(--fnum);letter-spacing:.2em;text-transform:uppercase}body.idle.brand-custom .brand b{display:none}.brand-custom .car-thumb{height:30px!important;max-width:92px!important}
+  #tripBtn{display:inline-flex!important;align-items:center;justify-content:center;gap:0!important}#tripBtn svg.ic{flex:none}
+  body:not(.idle) #connBtn{margin-right:auto}
+  /* barra inferior flotante con Josi al centro */
+  nav.tabs{position:relative;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:5px 4px!important;border-radius:26px;border:1px solid var(--line);background:linear-gradient(180deg,var(--c1),var(--c3));box-shadow:0 18px 36px -14px #000,inset 0 1px 0 rgba(255,255,255,.06);align-items:center}
+  nav.tabs button{padding:6px 0 5px;min-height:52px;font-size:10.5px;letter-spacing:0;min-width:0}
+  nav.tabs button.on{box-shadow:none;color:var(--accent)}nav.tabs button.on::before{display:none}
+  nav.tabs button[data-tab=settings]{display:none}
+  nav.tabs #orbBtn{display:grid;place-items:center;flex:0 0 66px;height:52px;padding:0;order:0;overflow:visible}
+  #orbBtn i{display:grid;place-items:center;width:62px;height:62px;margin-top:-20px;border-radius:50%;color:var(--on-acc);background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.65),transparent 42%),radial-gradient(circle at 50% 50%,rgb(var(--acc)),rgba(var(--acc),.7));box-shadow:0 0 0 5px var(--bg2),0 10px 26px -4px rgba(var(--acc),.75);transition:transform .15s}
+  #orbBtn:active i{transform:scale(.93)}#orbBtn i svg{width:27px;height:27px;color:inherit}
+  #orbBtn::after{content:"";position:absolute;width:62px;height:62px;left:50%;margin-left:-31px;top:-14px;border-radius:50%;border:2px solid rgba(var(--acc),.7);opacity:0;pointer-events:none}
+  #orbBtn.wake::after{animation:orbP 2.8s ease-out infinite}#orbBtn.act::after{animation:orbP 1.1s ease-out infinite}
+  #orbBtn.act i{background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.65),transparent 42%),#58dca0;color:#04160d}
+  body.driving #orbBtn.wake::after,body[data-anim=off] #orbBtn::after{animation:none}
+  /* inicio */
+  main.fit{overflow-y:auto!important;display:block!important;padding-bottom:14px!important}
+  .hero{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:12px;min-height:100%;height:auto;padding:6px 8px 2px;text-align:left}
+  .hero>div:last-child{margin-top:0;align-items:stretch}.hero h1{font-size:33px}
+  .hero-stage{flex:1 1 auto;display:grid;place-items:center;align-self:stretch;min-height:200px}.hero .car-wrap img{max-height:32vh}
+  /* en vivo: escenario, dos relojes, cuatro lecturas y el resto deslizando */
+  main.fit .live,main.fit .live.has-sim{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none!important;grid-template-areas:none!important;gap:10px;height:auto}
+  main.fit .live>*,main.fit .live.has-sim>*{grid-area:auto;grid-column:1/-1}
+  .coach{position:sticky;top:0;z-index:4;margin:0 0 10px;min-height:44px;border-radius:22px;background:var(--c1);font-size:14px;line-height:1.25;white-space:normal}.coach #coachTxt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .live .score-card{order:0;height:clamp(236px,35vh,320px);min-height:0;margin:0 -10px;padding:10px 14px 8px;border-radius:0 0 30px 30px;border-width:0 0 1px;background:radial-gradient(70% 34% at 50% 78%,rgba(var(--jc),.24),transparent 72%),radial-gradient(110% 70% at 50% 0,rgba(var(--tint),.34),transparent 70%)}
+  .josi-stage::before{content:"";position:absolute;left:-14px;right:-14px;bottom:0;height:27%;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(var(--jc),.3) 0 1px,transparent 1px 38px),repeating-linear-gradient(0deg,rgba(var(--jc),.24) 0 1px,transparent 1px 13px);transform:perspective(120px) rotateX(38deg);transform-origin:50% 100%;-webkit-mask:radial-gradient(56% 100% at 50% 60%,#000,transparent);mask:radial-gradient(56% 100% at 50% 60%,#000,transparent);opacity:.5}
+  .live .josi-car{height:47%;max-width:80%;bottom:9%}
+  .live:not(.live-gps) .tiles{display:contents}
+  .live:not(.live-gps) .tile{order:1}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2){grid-column:span 6;position:relative;aspect-ratio:1;min-height:0;padding:0;border-radius:50%;border:0;display:grid;place-content:center;place-items:center;transition:--f .55s var(--ease);background:radial-gradient(circle at 50% 32%,rgba(var(--tint),.3),transparent 62%),radial-gradient(closest-side,var(--c2) 84%,var(--c3) 100%);box-shadow:0 18px 34px -20px #000,inset 0 0 0 1px var(--line),inset 0 0 34px rgba(0,0,0,.55)}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2)::before{content:"";position:absolute;inset:5px;border-radius:50%;pointer-events:none;background:conic-gradient(from 225deg,rgb(var(--tone)) calc(var(--f)*270deg),rgba(255,255,255,.075) calc(var(--f)*270deg) 270deg,transparent 270deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(farthest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));filter:drop-shadow(0 0 7px rgba(var(--tone),.6))}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2) .dial{display:block;position:absolute;inset:5px;width:calc(100% - 10px);height:calc(100% - 10px);pointer-events:none}
+  .dial text{display:block;fill:var(--lbl);font:600 6px var(--fnum),system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+  .dial .mt{stroke:rgba(255,255,255,.3);stroke-width:.8}.dial .mj{stroke:rgba(255,255,255,.62);stroke-width:1.3}.dial .rl{stroke:#e06060;stroke-width:1.4}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2) .t{position:absolute;left:0;right:0;bottom:9%;justify-content:center;font-size:10px;letter-spacing:.06em}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2) .t svg,.live:not(.live-gps) .tiles .tile:nth-child(-n+2) .meter{display:none}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2)>div{flex-direction:column;align-items:center}
+  .live:not(.live-gps) .tiles .tile:nth-child(1) .v{font-size:clamp(46px,15vw,66px);line-height:1}.live:not(.live-gps) .tiles .tile:nth-child(2) .v{font-size:clamp(36px,11.4vw,50px);line-height:1.2}
+  .live:not(.live-gps) .tiles .tile:nth-child(-n+2) .u{margin:0;font-size:11px}
+  .live:not(.live-gps) .tiles .tile:nth-child(n+3){grid-column:span 3;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:82px;padding:9px 4px 9px;border-radius:18px;background:linear-gradient(180deg,var(--c2),var(--c3))}
+  .live:not(.live-gps) .tiles .tile:nth-child(n+3) .t{font-size:10.5px;letter-spacing:.02em;gap:4px}.live:not(.live-gps) .tiles .tile:nth-child(n+3) .t svg{width:14px;height:14px}
+  .live:not(.live-gps) .tiles .tile:nth-child(n+3) .v{font-size:23px!important;white-space:nowrap}.live:not(.live-gps) .tiles .tile:nth-child(n+3) .u{font-size:9.5px;margin-left:2px;letter-spacing:0;white-space:nowrap}.live:not(.live-gps) #tBoost{font-size:17px!important}#tGearU,#tBoostU{display:none}
+  .live:not(.live-gps) .tiles .tile:nth-child(n+3) .meter,.live:not(.live-gps) .tiles .tile:nth-child(n+3) .pips{width:76%;margin:0}
+  .live .gauge-card{order:3;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:0 12px;padding:12px 16px}.gauge-card .card-h{grid-column:1/-1;justify-self:start;font-size:12.5px;margin:0 0 4px}
+  .gauge-card #gauge{height:auto;width:100%;max-height:none;min-height:0}
+  .live .gauge-sub{display:flex;flex-direction:column;gap:11px;text-align:left;border:0;margin:0;padding:0}.live .gauge-sub>div{min-width:0!important;width:100%;text-align:left}.live .gauge-sub b.num{font-size:18px}
+  .live-gps .gauge-card{order:1}.live-gps .tiles{order:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.live-gps .tile:nth-child(n+3){display:flex!important}.live-gps .tile .v{font-size:25px}.live-gps .tile .t{font-size:10px;letter-spacing:0}.live-gps .tile .u{font-size:10px}.live-gps .tile{border-radius:18px;min-width:0}
+  .live .effort-card{order:4;padding:14px 16px}.effort-card .effort-grid{grid-template-columns:1fr!important;gap:15px!important}.effort-card .card-h{font-size:12.5px;margin-bottom:8px;justify-content:space-between}.effort-card .bar{height:14px}
+  .live .trip-card{order:5;padding:14px 16px}.live .trip-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .live .sim-panel{order:6}
+  /* ventana de conexión: hoja que sube desde abajo */
+  .modal{place-items:end center;padding:0}.sheet,.sheet.wide{max-width:none;max-height:88vh;border-radius:28px 28px 0 0;border-width:1px 0 0;padding:26px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,var(--c1),var(--c3));animation:sheetUp .34s cubic-bezier(.22,.9,.3,1)}
+  .sheet::before{content:"";position:absolute;left:50%;margin-left:-22px;transform:translateY(-15px);width:44px;height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+  .sheet h2{font:700 27px var(--fnum)}.conn-opts .opt{border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+}
+@media (max-width:380px){body.idle #fsBtn{display:none}.live:not(.live-gps) .tiles .tile:nth-child(n+3) .v{font-size:20px!important}.live:not(.live-gps) #tBoost{font-size:15px!important}.hero-stats b{font-size:18px}}
+#toast{background:var(--c1);border:1px solid rgba(var(--acc),.35);color:var(--ink)}
+@media (min-width:641px) and (max-width:1000px) and (orientation:portrait){.hero{gap:18px;padding:8px 26px}.hero>div:last-child{align-items:stretch;width:100%;max-width:620px;margin-top:0}.hero-stage{width:100%;max-width:640px}.hero-head{text-align:center}}
+@media (max-width:640px) and (max-height:700px){.josi-stage{margin-top:12px}.hero-stage{min-height:150px}.hero .car-wrap img{max-height:25vh}.hero{gap:9px}.hero-side{gap:9px}.hero-voice{min-height:66px}}
+.hero .hero-side{align-items:stretch!important}.hero-side>*{align-self:stretch}
+@media (max-width:640px) and (max-height:700px){.hero-stage::after{display:none}}
+@media (max-width:640px){.form .f:has(>.rm){grid-template-columns:1fr auto;align-items:center}}
+@keyframes sheetUp{from{transform:translateY(60px);opacity:0}}
+@keyframes orbP{from{transform:scale(1);opacity:.85}to{transform:scale(1.55);opacity:0}}
+@media (prefers-reduced-motion:reduce){#orbBtn::after,.sheet,#extCard{animation:none!important}}
+body[data-anim=off] .sheet,body[data-anim=off] #extCard{animation:none}
 </style>
 <script>/* number-flow 0.6 (MIT) — dígitos animados */
 (()=>{var u=!0;var I=globalThis.process?.env?.NODE_ENV,Q=I&&!I.toLowerCase().startsWith("prod");var gt=String.raw,V=String.raw,X=u&&(()=>{try{document.createElement("div").animate({opacity:0},{easing:"linear(0, 1)"})}catch{return!1}return!0})(),H=u&&typeof CSS<"u"&&CSS.supports&&CSS.supports("line-height","mod(1,1)"),A=u&&typeof matchMedia<"u"?matchMedia("(prefers-reduced-motion: reduce)"):null,b="--_number-flow-d-opacity",R="--_number-flow-d-width",w="--_number-flow-dx",T="--_number-flow-d",z=(()=>{try{return CSS.registerProperty({name:b,syntax:"<number>",inherits:!1,initialValue:"0"}),CSS.registerProperty({name:w,syntax:"<length>",inherits:!0,initialValue:"0px"}),CSS.registerProperty({name:R,syntax:"<number>",inherits:!1,initialValue:"0"}),CSS.registerProperty({name:T,syntax:"<number>",inherits:!0,initialValue:"0"}),!0}catch{return!1}})(),k="round(nearest, calc(var(--number-flow-mask-height, 0.25em) / 2), 1px)",m=`calc(${k} * 2)`,D="var(--number-flow-mask-width, 0.5em)",g=`calc(${D} / var(--scale-x))`,C="#000 0, transparent 71%",U=V`:host{display:inline-block;direction:ltr;white-space:nowrap;isolation:isolate;line-height:1}.number,.number__inner{display:inline-block;transform-origin:left top}:host([data-will-change]) :is(.number,.number__inner,.section,.digit,.digit__num,.symbol){will-change:transform}.number{--scale-x:calc(1 + var(${R}) / var(--width));transform:translateX(var(${w})) scaleX(var(--scale-x));margin:0 calc(-1 * ${D});position:relative;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 ${g},#000 calc(100% - ${g}),transparent ),linear-gradient(to bottom,transparent 0,#000 ${m},#000 calc(100% - ${m}),transparent 100% ),radial-gradient(at bottom right,${C}),radial-gradient(at bottom left,${C}),radial-gradient(at top left,${C}),radial-gradient(at top right,${C});-webkit-mask-size:100% calc(100% - ${m} * 2),calc(100% - ${g} * 2) 100%,${g} ${m},${g} ${m},${g} ${m},${g} ${m};-webkit-mask-position:center,center,top left,top right,bottom right,bottom left;-webkit-mask-repeat:no-repeat}.number__inner{padding:${k} ${D};transform:scaleX(calc(1 / var(--scale-x))) translateX(calc(-1 * var(${w})))}:host > :not(.number){z-index:5}.section,.symbol{display:inline-block;position:relative;isolation:isolate}.section::after{content:'\200b';display:inline-block}.section--justify-left{transform-origin:center left}.section--justify-right{transform-origin:center right}.section > [inert],.symbol > [inert]{margin:0 !important;position:absolute !important;z-index:-1}.digit{display:inline-block;position:relative;--c:var(--current) + var(${T})}.digit__num,.number .section::after{padding:${k} 0}.digit__num{display:inline-block;--offset-raw:mod(var(--length) + var(--n) - mod(var(--c),var(--length)),var(--length));--offset:calc( var(--offset-raw) - var(--length) * round(down,var(--offset-raw) / (var(--length) / 2),1) );--y:clamp(-100%,var(--offset) * 100%,100%);transform:translateY(var(--y))}.digit__num[inert]{position:absolute;top:0;left:50%;transform:translateX(-50%) translateY(var(--y))}.digit:not(.is-spinning) .digit__num[inert]{display:none}.symbol__value{display:inline-block;mix-blend-mode:plus-lighter;white-space:pre}.section--justify-left .symbol > [inert]{left:0}.section--justify-right .symbol > [inert]{right:0}.animate-presence{opacity:calc(1 + var(${b}))}`,Y=u&&typeof HTMLElement<"u"?HTMLElement:class{},Z=V`:host{display:inline-block;direction:ltr;white-space:nowrap;line-height:1}span{display:inline-block}:host([data-will-change]) span{will-change:transform}.number,.digit{padding:${k} 0}.symbol{white-space:pre}`;var q=(n="")=>V`:where(number-flow${n}){line-height:1}number-flow${n} > span{font-kerning:none;display:inline-block;padding:${m} 0}`;var f=(n,t,e)=>{let i=document.createElement(n),[s,r]=Array.isArray(t)?[void 0,t]:[t,e];return s&&Object.assign(i,s),r?.forEach(a=>i.appendChild(a)),i},it=(n,t)=>{var e;return t==="left"?n.offsetLeft:(((e=n.offsetParent instanceof HTMLElement?n.offsetParent:null)==null?void 0:e.offsetWidth)??0)-n.offsetWidth-n.offsetLeft},st=n=>n.offsetWidth>0&&n.offsetHeight>0,J=(n,t)=>{u&&typeof HTMLElement<"u"&&typeof customElements<"u"&&!customElements.get(n)&&customElements.define(n,t)};function nt(n,t,{reverse:e=!1}={}){let i=n.length;for(let s=e?i-1:0;e?s>=0:s<i;e?s--:s++)t(n[s],s)}function G(n,t,e,i){let s=t.formatToParts(n);e&&s.unshift({type:"prefix",value:e}),i&&s.push({type:"suffix",value:i});let r=[],a=[],o=[],c=[],p={},d=h=>`${h}:${p[h]=(p[h]??-1)+1}`,v="",y=!1,_=!1;for(let h of s){v+=h.value;let l=h.type==="minusSign"||h.type==="plusSign"?"sign":h.type;l==="integer"?(y=!0,a.push(...h.value.split("").map(L=>({type:l,value:parseInt(L)})))):l==="group"?a.push({type:l,value:h.value}):l==="decimal"?(_=!0,o.push({type:l,value:h.value,key:d(l)})):l==="fraction"?o.push(...h.value.split("").map(L=>({type:l,value:parseInt(L),key:d(l),pos:-1-p[l]}))):(y||_?c:r).push({type:l,value:h.value,key:d(l)})}let B=[];for(let h=a.length-1;h>=0;h--){let l=a[h];B.unshift(l.type==="integer"?{...l,key:d(l.type),pos:p[l.type]}:{...l,key:d(l.type)})}return{pre:r,integer:B,fraction:o,post:c,valueAsString:v,value:typeof n=="string"?parseFloat(n):n}}var W=H&&X&&z,$=class extends Y{constructor(){super(),this.created=!1,this.batched=!1,this._preUpdated=!1;let{animated:t,...e}=this.constructor.defaultProps;this._animated=this.computedAnimated=t,Object.assign(this,e)}get animated(){return this._animated}set animated(t){var e;this.animated!==t&&(this._animated=t,(e=this.shadowRoot)==null||e.getAnimations().forEach(i=>i.finish()))}set data(t){var e,i;if(t==null||t===this._data)return;let{pre:s,integer:r,fraction:a,post:o,value:c}=t;if(this.created){let p=this._data;this._data=t,this.computedTrend=typeof this.trend=="function"?this.trend(p.value,c):this.trend,this.computedAnimated=W&&this._animated&&(!this.respectMotionPreference||!((e=A)!=null&&e.matches))&&st(this)&&this.ownerDocument.visibilityState==="visible",(i=this.plugins)==null||i.forEach(d=>{var v;return(v=d.onUpdate)==null?void 0:v.call(d,t,p,this)}),this.batched||this.willUpdate(),this._pre.update(s),this._num.update({integer:r,fraction:a}),this._post.update(o),this.batched||this.didUpdate()}else{this._data=t,this.attachShadow({mode:"open"});try{this._internals??(this._internals=this.attachInternals()),this._internals.role="img"}catch{}let p=document.createElement("style");this.nonce&&(p.nonce=this.nonce),p.textContent=U,this.shadowRoot.appendChild(p),this._pre=new M(this,s,{justify:"right",part:"left"}),this.shadowRoot.appendChild(this._pre.el),this._num=new F(this,r,a),this.shadowRoot.appendChild(this._num.el),this._post=new M(this,o,{justify:"left",part:"right"}),this.shadowRoot.appendChild(this._post.el),this.created=!0}try{this._internals.ariaLabel=t.valueAsString}catch{}}willUpdate(){var t;this._preUpdated=W&&this._animated&&(!this.respectMotionPreference||!((t=A)!=null&&t.matches))&&this.ownerDocument.visibilityState==="visible",this._preUpdated&&(this._pre.willUpdate(),this._num.willUpdate(),this._post.willUpdate())}didUpdate(){if(!this.computedAnimated||!this._preUpdated)return;this._abortAnimationsFinish?this._abortAnimationsFinish.abort():this.dispatchEvent(new Event("animationsstart")),this._pre.didUpdate(),this._num.didUpdate(),this._post.didUpdate();let t=new AbortController;Promise.all(this.shadowRoot.getAnimations().map(e=>e.finished)).then(()=>{t.signal.aborted||(this.dispatchEvent(new Event("animationsfinish")),this._abortAnimationsFinish=void 0)}),this._abortAnimationsFinish=t}};$.defaultProps={transformTiming:{duration:900,easing:"linear(0,.005,.019,.039,.066,.096,.129,.165,.202,.24,.278,.316,.354,.39,.426,.461,.494,.526,.557,.586,.614,.64,.665,.689,.711,.731,.751,.769,.786,.802,.817,.831,.844,.856,.867,.877,.887,.896,.904,.912,.919,.925,.931,.937,.942,.947,.951,.955,.959,.962,.965,.968,.971,.973,.976,.978,.98,.981,.983,.984,.986,.987,.988,.989,.99,.991,.992,.992,.993,.994,.994,.995,.995,.996,.996,.9963,.9967,.9969,.9972,.9975,.9977,.9979,.9981,.9982,.9984,.9985,.9987,.9988,.9989,1)"},spinTiming:void 0,opacityTiming:{duration:450,easing:"ease-out"},animated:!0,trend:(n,t)=>Math.sign(t-n),respectMotionPreference:!0,plugins:void 0,digits:void 0};var F=class{constructor(t,e,i,{className:s,...r}={}){this.flow=t,this._integer=new N(t,e,{justify:"right",part:"integer"}),this._fraction=new N(t,i,{justify:"left",part:"fraction"}),this._inner=f("span",{className:"number__inner"},[this._integer.el,this._fraction.el]),this.el=f("span",{...r,part:"number",className:`number ${s??""}`},[this._inner])}willUpdate(){this._prevWidth=this.el.offsetWidth,this._prevLeft=this.el.getBoundingClientRect().left,this._integer.willUpdate(),this._fraction.willUpdate()}update({integer:t,fraction:e}){this._integer.update(t),this._fraction.update(e)}didUpdate(){let t=this.el.getBoundingClientRect();this._integer.didUpdate(),this._fraction.didUpdate();let e=this._prevLeft-t.left,i=this.el.offsetWidth,s=this._prevWidth-i;this.el.style.setProperty("--width",String(i)),this.el.animate({[w]:[`${e}px`,"0px"],[R]:[s,0]},{...this.flow.transformTiming,composite:"accumulate"})}},j=class{constructor(t,e,{justify:i,className:s,...r},a){this.flow=t,this.children=new Map,this.onCharRemove=c=>()=>{this.children.delete(c)},this.justify=i;let o=e.map(c=>this.addChar(c).el);this.el=f("span",{...r,className:`section section--justify-${i} ${s??""}`},a?a(o):o)}addChar(t,{startDigitsAtZero:e=!1,...i}={}){let s=t.type==="integer"||t.type==="fraction"?new E(this,t.type,e?0:t.value,t.pos,{...i,onRemove:this.onCharRemove(t.key)}):new O(this,t.type,t.value,{...i,onRemove:this.onCharRemove(t.key)});return this.children.set(t.key,s),s}unpop(t){t.el.removeAttribute("inert"),t.el.style.top="",t.el.style[this.justify]=""}pop(t){t.forEach(e=>{e.el.style.top=`${e.el.offsetTop}px`,e.el.style[this.justify]=`${it(e.el,this.justify)}px`}),t.forEach(e=>{e.el.setAttribute("inert",""),e.present=!1})}addNewAndUpdateExisting(t){let e=new Map,i=new Map,s=this.justify==="left",r=s?"prepend":"append";if(nt(t,a=>{let o;this.children.has(a.key)?(o=this.children.get(a.key),i.set(a,o),this.unpop(o),o.present=!0):(o=this.addChar(a,{startDigitsAtZero:!0,animateIn:!0}),e.set(a,o)),this.el[r](o.el)},{reverse:s}),this.flow.computedAnimated){let a=this.el.getBoundingClientRect();e.forEach(o=>{o.willUpdate(a)})}e.forEach((a,o)=>{a.update(o.value)}),i.forEach((a,o)=>{a.update(o.value)})}willUpdate(){let t=this.el.getBoundingClientRect();this._prevOffset=t[this.justify],this.children.forEach(e=>e.willUpdate(t))}didUpdate(){let t=this.el.getBoundingClientRect();this.children.forEach(s=>s.didUpdate(t));let e=t[this.justify],i=this._prevOffset-e;i&&this.children.size&&this.el.animate({transform:[`translateX(${i}px)`,"none"]},{...this.flow.transformTiming,composite:"accumulate"})}},N=class extends j{update(t){let e=new Map;this.children.forEach((i,s)=>{t.find(r=>r.key===s)||e.set(s,i),this.unpop(i)}),this.addNewAndUpdateExisting(t),e.forEach(i=>{i instanceof E&&i.update(0)}),this.pop(e)}},M=class extends j{update(t){let e=new Map;this.children.forEach((i,s)=>{t.find(r=>r.key===s)||e.set(s,i)}),this.pop(e),this.addNewAndUpdateExisting(t)}},x=class{constructor(t,e,{onRemove:i,animateIn:s=!1}={}){this.flow=t,this.el=e,this._present=!0,this._remove=()=>{var r;this.el.remove(),(r=this._onRemove)==null||r.call(this)},this.el.classList.add("animate-presence"),this.flow.computedAnimated&&s&&this.el.animate({[b]:[-.9999,0]},{...this.flow.opacityTiming,composite:"accumulate"}),this._onRemove=i}get present(){return this._present}set present(t){if(this._present!==t){if(this._present=t,t?this.el.removeAttribute("inert"):this.el.setAttribute("inert",""),!this.flow.computedAnimated){t||this._remove();return}this.el.style.setProperty("--_number-flow-d-opacity",t?"0":"-.999"),this.el.animate({[b]:t?[-.9999,0]:[.999,0]},{...this.flow.opacityTiming,composite:"accumulate"}),t?this.flow.removeEventListener("animationsfinish",this._remove):this.flow.addEventListener("animationsfinish",this._remove,{once:!0})}}},P=class extends x{constructor(t,e,i,s){super(t.flow,i,s),this.section=t,this.value=e,this.el=i}},E=class extends P{constructor(t,e,i,s,r){var a,o;let c=(((o=(a=t.flow.digits)==null?void 0:a[s])==null?void 0:o.max)??9)+1,p=Array.from({length:c}).map((v,y)=>{let _=f("span",{className:"digit__num"},[document.createTextNode(String(y))]);return y!==i&&_.setAttribute("inert",""),_.style.setProperty("--n",String(y)),_}),d=f("span",{part:`digit ${e}-digit`,className:"digit"},p);d.style.setProperty("--current",String(i)),d.style.setProperty("--length",String(c)),super(t,i,d,r),this.pos=s,this._onAnimationsFinish=()=>{this.el.classList.remove("is-spinning")},this._numbers=p,this.length=c}willUpdate(t){let e=this.el.getBoundingClientRect();this._prevValue=this.value;let i=e[this.section.justify]-t[this.section.justify],s=e.width/2;this._prevCenter=this.section.justify==="left"?i+s:i-s}update(t){this.el.style.setProperty("--current",String(t)),this._numbers.forEach((e,i)=>i===t?e.removeAttribute("inert"):e.setAttribute("inert","")),this.value=t}didUpdate(t){let e=this.el.getBoundingClientRect(),i=e[this.section.justify]-t[this.section.justify],s=e.width/2,r=this.section.justify==="left"?i+s:i-s,a=this._prevCenter-r;a&&this.el.animate({transform:[`translateX(${a}px)`,"none"]},{...this.flow.transformTiming,composite:"accumulate"});let o=this.getDelta();o&&(this.el.classList.add("is-spinning"),this.el.animate({[T]:[-o,0]},{...this.flow.spinTiming??this.flow.transformTiming,composite:"accumulate"}),this.flow.addEventListener("animationsfinish",this._onAnimationsFinish,{once:!0}))}getDelta(){var t;if(this.flow.plugins)for(let s of this.flow.plugins){let r=(t=s.getDelta)==null?void 0:t.call(s,this.value,this._prevValue,this);if(r!=null)return r}let e=this.value-this._prevValue,i=this.flow.computedTrend||Math.sign(e);return i<0&&this.value>this._prevValue?this.value-this.length-this._prevValue:i>0&&this.value<this._prevValue?this.length-this._prevValue+this.value:e}},O=class extends P{constructor(t,e,i,s){let r=f("span",{className:"symbol__value",textContent:i});super(t,i,f("span",{part:`symbol ${e}`,className:"symbol"},[r]),s),this.type=e,this._children=new Map,this._onChildRemove=a=>()=>{this._children.delete(a)},this._children.set(i,new x(this.flow,r,{onRemove:this._onChildRemove(i)}))}willUpdate(t){if(this.type==="decimal")return;let e=this.el.getBoundingClientRect();this._prevOffset=e[this.section.justify]-t[this.section.justify]}update(t){if(this.value!==t){let e=this._children.get(this.value);e&&(e.present=!1);let i=this._children.get(t);if(i)i.present=!0;else{let s=f("span",{className:"symbol__value",textContent:t});this.el.appendChild(s),this._children.set(t,new x(this.flow,s,{animateIn:!0,onRemove:this._onChildRemove(t)}))}}this.value=t}didUpdate(t){if(this.type==="decimal")return;let e=this.el.getBoundingClientRect()[this.section.justify]-t[this.section.justify],i=this._prevOffset-e;i&&this.el.animate({transform:[`translateX(${i}px)`,"none"]},{...this.flow.transformTiming,composite:"accumulate"})}};var K=n=>[Z,q(n),U];var Nt=K(),at="number-flow-connect",rt="number-flow-update";var S=class extends ${constructor(){super(...arguments),this.connected=!1}connectedCallback(){this.connected=!0,this.dispatchEvent(new Event(at,{bubbles:!0}))}disconnectedCallback(){this.connected=!1}get value(){return this._value}update(t){(!this._formatter||this._prevFormat!==this.format||this._prevLocales!==this.locales)&&(this._formatter=new Intl.NumberFormat(this.locales,this.format),this._prevFormat=this.format,this._prevLocales=this.locales),t!=null&&(this._value=t),this.dispatchEvent(new Event(rt,{bubbles:!0})),this.data=G(this._value,this._formatter,this.numberPrefix,this.numberSuffix)}};J("number-flow",S);window.NumberFlow=S;})();
@@ -1469,6 +1608,7 @@ __sp.addEventListener('click',function(){__sp.classList.add('out')});setTimeout(
   <button id="talkBtn" class="btn icon" title="Hablar con Josi" aria-label="Hablar con Josi"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg></button>
   <button id="voiceBtn" class="btn icon voice-btn" title="Voz de Josi" aria-label="Voz de Josi"></button>
   <button id="tripBtn" class="btn primary"><svg class="ic" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg> Iniciar viaje</button>
+  <button id="setBtn" class="btn icon" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg></button>
   <button id="fsBtn" class="btn icon" title="Pantalla completa" aria-label="Pantalla completa">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><g class="fs-in"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></g><g class="fs-out"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></g></svg>
   </button>
@@ -1477,6 +1617,7 @@ __sp.addEventListener('click',function(){__sp.classList.add('out')});setTimeout(
 <nav class="tabs" id="tabs">
   <button data-tab="live" class="on"><svg viewBox="0 0 24 24" class="tabic"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>En vivo</button>
   <button data-tab="trips"><svg viewBox="0 0 24 24" class="tabic"><path d="M9 5h8.5a1 1 0 010 7h-11a1 1 0 000 7H15"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="5" r="3"/></svg>Viajes</button>
+  <button id="orbBtn" aria-label="Hablar con Josi"><i><svg viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg></i></button>
   <button data-tab="routes"><svg viewBox="0 0 24 24" class="tabic"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>Rutas</button>
   <button data-tab="diag"><svg viewBox="0 0 24 24" class="tabic"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>Diagnóstico</button>
   <button data-tab="settings"><svg viewBox="0 0 24 24" class="tabic"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>Ajustes</button>
@@ -2475,7 +2616,7 @@ const Josi = {
     if (App.prompt && !force) return false;
     if (!this.on && !force) return false;
     const h = { onend: null }, inner = { onend: () => { if (!Talk.busy) Talk.resumeWake(); h.onend && h.onend(); } };
-    Talk.stopWake(); App.josiSays = { text, until: performance.now() + Math.max(5000, text.length * 75) }; App.dirty = true;
+    Talk.stopWake(); App.lastSaid = text; App.josiSays = { text, until: performance.now() + Math.max(5000, text.length * 75) }; App.dirty = true;
     try { Voice.say(text, inner); } catch (e) { return false; }
     this.lastSpoke = performance.now(); logLine('i', 'Josi: ' + text); Diag.add('Josi dice', '«' + text.slice(0, 100) + '»'); return h;
   },
@@ -2667,7 +2808,7 @@ function markHazard() {
 const greetWord = () => { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; };
 function speakAwait(text) {
   return new Promise(res => {
-    const h = Josi.on ? Josi.speak(text, true) : null; if (!h) return setTimeout(res, 300);
+    const h = Josi.on ? Josi.speak(text, true) : null; if (!h) { App.lastSaid = text; App.josiSays = { text, until: performance.now() + Math.max(5000, text.length * 75) }; App.dirty = true; return setTimeout(res, 300); }
     let done = false; const fin = () => { if (!done) { done = true; res(); } };
     h.onend = fin; setTimeout(fin, 3500 + text.length * 90);
   });
@@ -2973,14 +3114,14 @@ const Wave = {
     else if (listening) { tgt = [88, 220, 160]; spin = 0.45; label = 'Te escucho'; }
     else if (Live.on) { tgt = Live.ready ? [88, 220, 160] : [158, 136, 255]; spin = Live.ready ? 0.4 : 1.9; label = Live.ready ? 'En vivo · habla' : 'Conectando…'; }
     else if (thinking) { tgt = [158, 136, 255]; spin = 1.9; label = 'Pensando'; }
-    else if (Talk.wakeActive) { tgt = ACC_RGB.slice(); spin = 0.22; label = 'Atento · di «Josi»'; }
-    else { tgt = ACC_RGB.map(v => Math.round(v * .88)); spin = 0.16; label = App.connected ? 'Toca para hablar' : 'En reposo'; }
+    else if (Talk.wakeActive) { tgt = ACC_RGB.slice(); spin = 0.22; label = 'Di «Hola ' + botName() + '»'; }
+    else { tgt = ACC_RGB.map(v => Math.round(v * .88)); spin = 0.16; label = 'Toca para hablar'; }
     for (let i = 0; i < 3; i++) this.col[i] += (tgt[i] - this.col[i]) * Math.min(1, dt * 4);
     const [cr, cg, cb] = this.col.map(Math.round), rgb = `${cr},${cg},${cb}`;
     this.setState(label, rgb);
     const jcard = cv.closest('.josi-card'); if (jcard && jcard._rgb !== rgb) { jcard._rgb = rgb; jcard.style.setProperty('--jc', rgb); }
     this.ry += dt * (spin + amp * 2.2);
-    const rx = 0.38 + 0.12 * Math.sin(this.t * 0.37) + amp * 0.22 * Math.sin(this.t * 3.1), carEl = cv.parentNode.querySelector('.josi-car'), free = Math.max(48, (carEl && carEl.offsetHeight ? carEl.offsetTop : h * 0.56) - 4), cx = w / 2, cy = free / 2;
+    const rx = 0.38 + 0.12 * Math.sin(this.t * 0.37) + amp * 0.22 * Math.sin(this.t * 3.1), carEl = cv.parentNode.querySelector('.josi-car'), bar = !!cv.dataset.bar, free = bar ? h * 1.25 : Math.max(48, (carEl && carEl.offsetHeight ? carEl.offsetTop : h * 0.56) - 4), cx = w / 2, cy = free / 2;
     const breath = listening ? 0.05 * Math.sin(this.t * 5) : thinking ? 0.03 * Math.sin(this.t * 7) : 0.015 * Math.sin(this.t * 1.3);
     const R = Math.max(16, Math.min(w * 0.24, free * 0.34)) * (1 + 0.16 * amp + breath);
     // halo
@@ -2988,7 +3129,7 @@ const Wave = {
     glow.addColorStop(0, `rgba(${rgb},${(0.16 + amp * 0.55).toFixed(3)})`); glow.addColorStop(1, `rgba(${rgb},0)`);
     c.fillStyle = glow; c.fillRect(0, 0, w, h);
     // haz de luz entre la esfera y el auto + motas flotando
-    { const bw = R * 0.55, top = cy + R * 0.9, bot = h * 0.80, bg = c.createLinearGradient(0, top, 0, bot);
+    if (!bar) { const bw = R * 0.55, top = cy + R * 0.9, bot = h * 0.80, bg = c.createLinearGradient(0, top, 0, bot);
       bg.addColorStop(0, `rgba(${rgb},${(0.10 + amp * 0.25).toFixed(3)})`); bg.addColorStop(1, `rgba(${rgb},0)`);
       c.fillStyle = bg; c.beginPath(); c.moveTo(cx - bw * 0.35, top); c.lineTo(cx + bw * 0.35, top); c.lineTo(cx + bw, bot); c.lineTo(cx - bw, bot); c.closePath(); c.fill(); }
     { const spd = (App.connected && App.vals && App.vals.speed) || 0; this.vRoad = (this.vRoad || 0) + (Math.min(1, spd / 110) - (this.vRoad || 0)) * Math.min(1, dt * 2.5);
@@ -3016,12 +3157,12 @@ const Wave = {
         const js = App.josiSays;
         if (js && (speaking || now < js.until)) {
           const words = js.text.split(/\s+/), n = Math.round(Math.min(1, Math.max(0, (now - (js.until - Math.max(5000, js.text.length * 75))) / Math.max(1200, js.text.length * 75))) * words.length), key = js.text + '|' + n;
-          if (el._k !== key) { el._k = key; el.style.top = Math.round(free * 0.64) + 'px'; el.innerHTML = '<em>' + esc(words.slice(0, n).join(' ')) + '</em> ' + esc(words.slice(n).join(' ')); el.classList.add('on'); }
+          if (el._k !== key) { el._k = key; const W = 9, p = Math.min(Math.floor(Math.max(0, n - 1) / W), Math.floor((words.length - 1) / W)) * W; el.style.top = 'auto'; el.style.bottom = Math.max(4, h - free) + 'px'; el.innerHTML = '<em>' + esc(words.slice(p, n).join(' ')) + '</em> ' + esc(words.slice(Math.max(p, n), p + W).join(' ')); el.classList.add('on'); }
         } else if (el._k) { el._k = ''; el.classList.remove('on'); }
       }
     }
     { // voz: cintas de luz que respiran en reposo y se agitan al hablar
-      const T = Fx.reduced() ? 0 : this.t, act = (speaking || listening || Live.on) ? 1 : 0.5, a = Math.min(1, (0.12 + amp * 1.15) * act), Wd = w * 0.9, x0 = (w - Wd) / 2, mid = free * 0.40, H = Math.max(14, Math.min(free * 0.36, h * 0.24)) * (0.35 + 0.65 * a);
+      const T = Fx.reduced() ? 0 : this.t, act = (speaking || listening || Live.on) ? 1 : 0.5, a = Math.min(1, (0.12 + amp * 1.15) * act), Wd = w * 0.9, x0 = (w - Wd) / 2, mid = free * 0.40, H = Math.max(14, bar ? h * 0.46 : Math.min(free * 0.36, h * 0.24)) * (0.35 + 0.65 * a);
       const rgb2 = `${Math.min(255, cr + 70)},${Math.min(255, cg + 50)},${Math.min(255, cb + 20)}`, glow = S.anim !== 'off' && !document.body.classList.contains('driving');
       c.globalCompositeOperation = 'lighter';
       [[1.5, 0, .95, 2.6], [2.3, 1.7, .7, 2.1], [3.2, 3.1, .55, 1.7], [4.6, 4.4, .4, 1.3]].forEach(([f, p, k, lw], li) => {
@@ -3190,10 +3331,12 @@ const Memory = {
   list: store.get(MKEY, []),
   save() { store.set(MKEY, this.list); },
   bad(t) { return /(\d[\s-]?){11,}|contrase|password|\bpin\b|\bcvv\b|tarjeta|\btoken\b|clave (de|del)/i.test(t); },
-  add(text, who) {
+  add(text, who, auto) {
     text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 160); if (text.length < 4 || this.bad(text)) return false;
     const k = normName(text); if (this.list.some(m => normName(m.t) === k)) return true;
-    this.list.unshift(who ? { t: text, ts: Date.now(), p: cleanName(who) || undefined } : { t: text, ts: Date.now() }); this.list.length = Math.min(this.list.length, 40); this.save(); return true;
+    // si ya sabía casi lo mismo de esa persona, se queda con la versión nueva en vez de acumular repetidos
+    { const W = x => new Set(flat(x).split(/[^a-z0-9]+/).filter(w => w.length >= 4)), a = W(text), pn = cleanName(who); if (a.size >= 2) { const i = this.list.findIndex(m => { if ((m.p || '') !== (pn || '')) return false; const b = W(m.t), c = [...a].filter(w => b.has(w)).length; return b.size >= 2 && c / (a.size + b.size - c) >= 0.75; }); if (i >= 0) this.list.splice(i, 1); } }
+    this.list.unshift({ t: text, ts: Date.now(), ...(who ? { p: cleanName(who) || undefined } : {}), ...(auto ? { auto: 1 } : {}) }); this.list.length = Math.min(this.list.length, 200); this.save(); return true;
   },
   forget(q) { const k = normName(q); if (k.length < 3) return 0; const n = this.list.length; this.list = this.list.filter(m => !normName(m.t).includes(k)); this.save(); const c = typeof Convo !== 'undefined' ? Convo.forget(q) : 0; return n - this.list.length + c; },
   ctx() { return this.list.slice(0, 25).map(m => m.p ? m.p + ': ' + m.t : m.t); },
@@ -3263,10 +3406,11 @@ const Convo = {
     if (!x) return; this._sb = true; x.sumTried = (x.sumTried || 0) + 1; this.save();
     try {
       const txt = x.turns.filter(t => !t.sens).map(t => (t.r === 'u' ? (t.p || S.userName || 'Edwin') : botName()) + ': ' + t.t).join('\n').slice(-2200); Usage.req();
-      const body = { systemInstruction: { parts: [{ text: 'Resume esta charla entre una familia y su copiloto del auto en 2 o 3 frases en español: quiénes hablaron, de qué temas, qué se decidió o quedó pendiente y cómo se sentían, solo si se nota. No inventes. No incluyas datos sensibles (claves, números). Luego da hasta 4 temas de una o dos palabras. Responde SOLO JSON: {"resumen":"","temas":[]}' }] }, contents: [{ role: 'user', parts: [{ text: txt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 300 } };
+      const body = { systemInstruction: { parts: [{ text: 'Resume esta charla entre una familia y su copiloto del auto en 2 o 3 frases en español: quiénes hablaron, de qué temas, qué se decidió o quedó pendiente y cómo se sentían, solo si se nota. No inventes. No incluyas datos sensibles (claves, números). Luego da hasta 4 temas de una o dos palabras.' + (S.learn !== false ? ' Además extrae hasta 4 hechos NUEVOS, estables y útiles para conocerlos mejor (gustos, rutinas, familia, trabajo, metas, cómo prefieren que les hables), solo si lo dijeron claramente ellos, cada uno como frase corta en tercera persona y con el nombre de la persona; nada de salud, dinero, conflictos ni datos pasajeros; si no hay, lista vacía. Ya sabes: ' + JSON.stringify(Memory.ctx().slice(0, 25)) + '.' : '') + ' Responde SOLO JSON: {"resumen":"","temas":[],"hechos":[{"persona":"","dato":""}]}' }] }, contents: [{ role: 'user', parts: [{ text: txt }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 550 } };
       const r = await geminiCall((S.aiModel || 'gemini-flash-lite-latest').trim(), JSON.stringify(body), 15000); if (!r.ok) return;
       const o = JSON.parse(r.j.candidates[0].content.parts.map(q => q.text || '').join('')); const sm = String(o.resumen || '').replace(/\s+/g, ' ').trim().slice(0, 320);
       if (sm.length > 15 && !Memory.bad(sm)) { x.sum = sm; x.temas = Array.isArray(o.temas) ? o.temas.map(v => String(v).slice(0, 24)).slice(0, 4) : []; this.save(); }
+      if (S.learn !== false && Array.isArray(o.hechos)) { let n = 0; for (const h of o.hechos.slice(0, 4)) { const d = String((h && h.dato) || '').trim(); if (d.length < 8 || CVSENS.test(d)) continue; const pn = cleanName(h.persona), own = !pn || flat(pn) === flat(S.userName || 'Edwin'); if (Memory.add(d, own ? undefined : pn, true)) n++; } if (n) logLine('i', `Aprendí ${n} ${n === 1 ? 'cosa' : 'cosas'} de la última charla`); }
     } catch (e) {} finally { this._sb = false; }
   },
   tripNote(t) {
@@ -3404,7 +3548,7 @@ function buildCtx(q) {
     ahora: d ? { velocidad_kmh: Math.round(d.speed), rpm: Math.round(d.rpm), temp_motor_c: V.coolant != null ? Math.round(V.coolant) : null, turbo_bar: d.boost != null ? +d.boost.toFixed(2) : null, consumo_L_h: d.lphSm != null ? +d.lphSm.toFixed(2) : null, tanque_pct: V.fuel != null ? Math.round(V.fuel) : null } : null,
     viaje: tr ? { km: +tr.dist.toFixed(1), litros: +tr.fuel.toFixed(2), rendimiento: tr.fuel > 0.02 ? +Units.econ(tr.dist / tr.fuel).toFixed(1) : null, minutos: Math.round(tr.time / 60), puntaje: tr.liveScore(), destino: App.dest } : null,
     hoy: { km: +today.km.toFixed(1), litros: +today.L.toFixed(2), costo: +today.cost.toFixed(2) },
-    habla_ahora: People.who(), personas: People.ctx(P.people), memoria: Memory.pick(q, P.mem), charlas: Convo.ctx(q, P.convo, P.car) };
+    habla_ahora: People.who(), personas: People.ctx(P.people), memoria: Memory.pick(q, P.mem), charlas: Convo.ctx(q, P.convo, P.car), guardado: Skills.ctx() };
   if (P.car) { ctx.mes = { km: +month.km.toFixed(0), litros: +month.L.toFixed(1), costo: +month.cost.toFixed(2) }; ctx.historial = historyCtx(); }
   if (P.place || near) { ctx.lugares = Places.list.filter(p => !p.sim).map(p => p.name).slice(0, 12); ctx.lugar_cercano = near ? Poi.cur : null; ctx.recuerdos_del_lugar = near ? Memory.about(Poi.cur.nombre) : []; }
   if (App.transport?.kind === 'gps') { const tr = App.trip; ctx.modo_gps = { activo: true, nota: 'Solo GPS del celular: no hay datos de gasolina ni del motor.', velocidad_kmh: Math.round(GpsMode.v * 3.6), km: tr ? +tr.dist.toFixed(2) : 0, minutos: tr ? Math.round(tr.time / 60) : 0, paradas: tr?.stops?.length || 0, suavidad: tr ? tr.liveScore() : null, error_gps_m: GpsMode.lastPos ? Math.round(GpsMode.lastPos.acc) : null }; }
@@ -3428,11 +3572,11 @@ async function askAI(q) {
 Lo que te llega viene de reconocimiento de voz y puede traer errores o palabras cortadas: interpreta por el contexto lo que quiso decir y responde a eso; solo si de verdad no se entiende, pídele que lo repita en una frase corta.
 Tus respuestas se leen en voz alta mientras maneja: normalmente una o dos frases, tres como máximo. Pero si pide expresamente que te extiendas o profundices (cuéntame, explícame, hablemos de…), puedes dar hasta unas ocho frases, en partes naturales, y preguntar si quiere seguir. Si el campo lugar_cercano existe y pregunta por ese sitio, cuéntale lo que sepas con honestidad; no inventes menú, precios, horarios ni reseñas que no conozcas, y dile que eso lo ve en Maps. Si va en movimiento (velocidad mayor a 0) sé aún más breve.
 Para cifras del auto, viajes, gasto o hábitos usa solo los datos del JSON; si el dato no está, dilo sin inventar. Si la charla no necesita esos datos, no los menciones. Tienes búsqueda en internet, pero la hace la app por ti: si la pregunta necesita información actual o del mundo real (noticias, clima, tráfico, precios, tipo de cambio, resultados deportivos, horarios, datos de un lugar o negocio, algo de hoy o de ahora), pon "buscar": true y en "say" una frase muy corta como "Déjame ver eso" SIN dar el dato ni inventarlo; la app buscará y responderá. Para lo demás, "buscar": false.
-Acciones: pon "action" solo si lo pidió claramente: "marcar_bache" (marcar bache, hueco o rompemuelle), "iniciar_viaje", "terminar_viaje", "silencio" (que deje de hablar), "modo_gps" (usar solo el GPS del celular: graba el recorrido sin adaptador), "detener_gps" (terminar y guardar ese recorrido), "exportar_gpx" (guardar el último recorrido como archivo GPX), "reproducir_recorrido" (verlo animado en el mapa). Si el campo modo_gps existe, solo hay GPS: no hay gasolina ni datos del motor, no los inventes. Los campos rutas_y_lugares (rutas repetidas, mejor horario, lugares) úsalos para responder sobre rutas. Si no, "ninguna". Pon "end" en true si la conversación terminó (gracias, chau, listo, eso es todo) o no esperas respuesta; si hiciste una pregunta o la charla sigue, false.
+Acciones: pon "action" solo si lo pidió claramente: "marcar_bache" (marcar bache, hueco o rompemuelle), "iniciar_viaje", "terminar_viaje", "silencio" (que deje de hablar), "modo_gps" (usar solo el GPS del celular: graba el recorrido sin adaptador), "detener_gps" (terminar y guardar ese recorrido), "exportar_gpx" (guardar el último recorrido como archivo GPX), "reproducir_recorrido" (verlo animado en el mapa). Si el campo modo_gps existe, solo hay GPS: no hay gasolina ni datos del motor, no los inventes. Los campos rutas_y_lugares (rutas repetidas, mejor horario, lugares) úsalos para responder sobre rutas. Si no, "ninguna". Herramientas: si pide algo que hace una de estas, ponla en "herramientas" con sus campos (puedes usar varias en orden) y en "say" confirma en pocas palabras; si la herramienta consulta datos (estado_del_auto, revisar_codigos, ver_recordatorios, lista_leer) deja "say" vacío porque la app dirá el resultado. Nunca digas que hiciste algo sin poner la herramienta. ${Skills.prompt()}. El campo guardado trae sus listas, recordatorios y órdenes aprendidas. Si te corrige ("no, dije…", "no era eso"), rehace lo pedido con la corrección sin disculparte de más. Si pide varias cosas en una frase, atiende todas. Pon "end" en true si la conversación terminó (gracias, chau, listo, eso es todo) o no esperas respuesta; si hiciste una pregunta o la charla sigue, false.
 Memoria: el campo memoria de los datos son cosas que ya sabes de él; úsalas con naturalidad, sin recitarlas. Si pide que recuerdes algo ("recuerda que…", "anota…") o menciona un dato estable y útil sobre él (nombres, gustos, rutinas, preferencias de manejo), ponlo en "recordar" como frase corta en tercera persona y confírmalo en tu respuesta con "anotado". Si pide olvidar algo, pon una palabra clave en "olvidar". Nunca guardes claves, contraseñas, datos de tarjetas ni de salud.
 ${companyRules(false)}
-Responde SOLO con JSON: {"say":"lo que dices en voz alta","action":"ninguna","end":false,"buscar":false,"recordar":"","olvidar":"","persona":"","habla":"","renombrar":"","sitio":"","animo":""}`;
-  const body = { systemInstruction: { parts: [{ text: sys }] }, contents: [...AI_HIST.slice(-(App.ctxPlan?.hist || 16)), { role: 'user', parts: [{ text: `Datos del auto: ${JSON.stringify(ctx)}${Table.take() ? '\n\nLo que se hablaba en el auto justo antes de que te llamaran (no estaban hablando contigo; es el tema sobre el que te piden opinión o ayuda; no lo repitas): «' + Table.take() + '»' : ''}\n\nPregunta: ${q}` }] }], generationConfig: { maxOutputTokens: 450, temperature: 0.85, responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { say: { type: 'STRING' }, action: { type: 'STRING' }, end: { type: 'BOOLEAN' }, buscar: { type: 'BOOLEAN' }, recordar: { type: 'STRING' }, olvidar: { type: 'STRING' }, persona: { type: 'STRING' }, habla: { type: 'STRING' }, renombrar: { type: 'STRING' }, sitio: { type: 'STRING' }, animo: { type: 'STRING' } }, required: ['say'] } } };
+Responde SOLO con JSON: {"say":"lo que dices en voz alta","action":"ninguna","end":false,"buscar":false,"recordar":"","olvidar":"","persona":"","habla":"","renombrar":"","sitio":"","animo":"","herramientas":[]}`;
+  const body = { systemInstruction: { parts: [{ text: sys }] }, contents: [...AI_HIST.slice(-(App.ctxPlan?.hist || 16)), { role: 'user', parts: [{ text: `Datos del auto: ${JSON.stringify(ctx)}${Table.take() ? '\n\nLo que se hablaba en el auto justo antes de que te llamaran (no estaban hablando contigo; es el tema sobre el que te piden opinión o ayuda; no lo repitas): «' + Table.take() + '»' : ''}\n\nPregunta: ${q}` }] }], generationConfig: { maxOutputTokens: 700, temperature: 0.85, responseMimeType: 'application/json', responseSchema: { type: 'OBJECT', properties: { say: { type: 'STRING' }, action: { type: 'STRING' }, end: { type: 'BOOLEAN' }, buscar: { type: 'BOOLEAN' }, recordar: { type: 'STRING' }, olvidar: { type: 'STRING' }, persona: { type: 'STRING' }, habla: { type: 'STRING' }, renombrar: { type: 'STRING' }, sitio: { type: 'STRING' }, animo: { type: 'STRING' }, herramientas: Skills.schema() }, required: ['say'] } } };
   const baseM = (S.aiModel || 'gemini-flash-lite-latest').trim(), deepQ = S.aiSmart !== false && baseM === 'gemini-flash-lite-latest' && deepQuery(q);
   if (deepQ) logLine('i', 'Pensando a fondo con un modelo más capaz');
   const models = [...new Set([deepQ ? 'gemini-flash-latest' : baseM, baseM, 'gemini-flash-lite-latest', 'gemini-flash-latest'])];
@@ -3468,10 +3612,11 @@ Responde SOLO con JSON: {"say":"lo que dices en voz alta","action":"ninguna","en
   if (!raw) { App.aiErr = { status: 200, kind: 'vacio', detail: cand?.finishReason || res.j?.promptFeedback?.blockReason || 'respuesta vacía' }; return null; }
   let out; try { out = JSON.parse(raw); } catch (e) { const m = raw.match(/"say"\s*:\s*"((?:[^"\\]|\\.)*)/); out = { say: m ? m[1].replace(/\\n/g, ' ').replace(/\\"/g, '"') : raw.replace(/[{}]/g, '') }; }
   const txt = String(out.say || '').replace(/[*_#`>]/g, '').replace(/\s+/g, ' ').trim();
-  if (!txt) { App.aiErr = { status: 200, kind: 'vacio', detail: 'sin texto' }; return null; }
-  AI_HIST.push({ role: 'user', parts: [{ text: q }] }, { role: 'model', parts: [{ text: txt }] }); while (AI_HIST.length > 24) AI_HIST.shift(); Convo.turn(q, txt);
+  const tools = Array.isArray(out.herramientas) ? out.herramientas.filter(h => h && Skills.T[h.nombre]) : [];
+  if (!txt && !tools.length) { App.aiErr = { status: 200, kind: 'vacio', detail: 'sin texto' }; return null; }
+  AI_HIST.push({ role: 'user', parts: [{ text: q }] }, { role: 'model', parts: [{ text: txt || 'Hecho: ' + tools.map(h => h.nombre).join(', ') }] }); while (AI_HIST.length > 24) AI_HIST.shift(); Convo.turn(q, txt);
   const ACT = ['marcar_bache', 'iniciar_viaje', 'terminar_viaje', 'silencio', 'modo_gps', 'detener_gps', 'exportar_gpx', 'reproducir_recorrido'];
-  return { say: txt, action: ACT.includes(out.action) ? out.action : null, end: !!out.end, buscar: out.buscar === true, mem: typeof out.recordar === 'string' ? out.recordar : '', forget: typeof out.olvidar === 'string' ? out.olvidar : '', persona: typeof out.persona === 'string' ? out.persona : '', habla: typeof out.habla === 'string' ? out.habla : '', renombrar: typeof out.renombrar === 'string' ? out.renombrar : '', sitio: typeof out.sitio === 'string' ? out.sitio : '', animo: typeof out.animo === 'string' ? out.animo : '' };
+  return { say: txt, tools, action: ACT.includes(out.action) ? out.action : null, end: !!out.end, buscar: out.buscar === true, mem: typeof out.recordar === 'string' ? out.recordar : '', forget: typeof out.olvidar === 'string' ? out.olvidar : '', persona: typeof out.persona === 'string' ? out.persona : '', habla: typeof out.habla === 'string' ? out.habla : '', renombrar: typeof out.renombrar === 'string' ? out.renombrar : '', sitio: typeof out.sitio === 'string' ? out.sitio : '', animo: typeof out.animo === 'string' ? out.animo : '' };
 }
 const NEEDS_WEB = /\b(noticias?|clima|temperatura|llover|lluvia|pronostico|pronóstico|tr[aá]fico|precio|cu[aá]nto (cuesta|vale|est[aá])|tipo de cambio|d[oó]lar|resultado|quien gan[oó]|quién gan[oó]|partido|horario|est[aá] abiert[oa]|abre hoy|cierra|[uú]ltima hora|actualidad|restaurantes? cerca|qu[eé] hay cerca|cerca de aqu[ií]|gasolina (m[aá]s )?barata|grifo)\b/i;
 async function askWeb(q) {
@@ -3567,7 +3712,7 @@ A veces el sistema te enviará avisos entre corchetes: díselos con tus palabras
       { name: 'quien_habla', description: 'Indica quién está hablando ahora, cuando lo sabes.', parameters: { type: 'OBJECT', properties: { nombre: { type: 'STRING' } }, required: ['nombre'] } },
       { name: 'cambiar_nombre', description: 'Cambia el nombre con el que lo llaman a ti.', parameters: { type: 'OBJECT', properties: { nombre: { type: 'STRING' } }, required: ['nombre'] } },
       { name: 'olvidar', description: 'Borra de la memoria lo que contenga esa palabra clave.', parameters: { type: 'OBJECT', properties: { palabra: { type: 'STRING' } }, required: ['palabra'] } },
-    ] }];
+    ].concat(Skills.decls()) }];
   },
   async start() {
     if (this.on) return;
@@ -3673,7 +3818,7 @@ A veces el sistema te enviará avisos entre corchetes: díselos con tus palabras
   },
   async tools(calls) {
     const out = [];
-    for (const c of calls) { let r; try { r = this.runTool(c.name, c.args || {}); } catch (e) { r = 'error: ' + (e.message || e); } out.push({ id: c.id, name: c.name, response: { result: r } }); }
+    for (const c of calls) { let r; try { r = await this.runTool(c.name, c.args || {}); } catch (e) { r = 'error: ' + (e.message || e); } out.push({ id: c.id, name: c.name, response: { result: r } }); }
     this.send({ toolResponse: { functionResponses: out } });
   },
   runTool(n, a) {
@@ -3697,11 +3842,12 @@ A veces el sistema te enviará avisos entre corchetes: díselos con tus palabras
     if (n === 'anotar_sitio') { const x = Spots.addHere(a.nombre, a.tipo, a.nota); return x ? 'anotado: ' + x.name : 'no tengo la ubicación del GPS'; }
     if (n === 'quien_habla') { People.setSpeaker(a.nombre); if (VoiceID.lastUnknown.length && !VoiceID.list.some(p => normName(p.name) === normName(a.nombre))) VoiceID.bindUnknown(a.nombre); return 'ok'; }
     if (n === 'cambiar_nombre') { const r = setBotName(a.nombre); return r ? 'ahora te llamas ' + r + ' (el cambio de la palabra de llamado ya está activo)' : 'nombre no válido'; }
+    if (Skills.T[n]) return Skills.run(n, a).then(x => x.say);
     return 'herramienta desconocida';
   },
   notice(text) { if (this.ready && !this.aiSpeaking && !this.uTx) { Josi.lastSpoke = performance.now(); this.send({ realtimeInput: { text: '[Aviso del sistema: ' + text + ']' } }); return true; } return false; },
   say(text) {
-    Josi.lastSpoke = performance.now(); App.josiSays = { text, until: performance.now() + Math.max(5000, text.length * 75) }; App.dirty = true; logLine('i', 'Josi (aviso): ' + text);
+    Josi.lastSpoke = performance.now(); App.lastSaid = text; App.josiSays = { text, until: performance.now() + Math.max(5000, text.length * 75) }; App.dirty = true; logLine('i', 'Josi (aviso): ' + text);
     if (this.ready && !this.aiSpeaking && !this.uTx) this.send({ realtimeInput: { text: '[Aviso del sistema: ' + text + ']' } });
     return { onend: null };
   },
@@ -3751,9 +3897,9 @@ A veces el sistema te enviará avisos entre corchetes: díselos con tus palabras
 const WAKE = /\b(?:j|y|h)o+s+(?:i|í|y|ie|e|é)\b/i;
 /* ---------- Mesa: lo último que se habló en el auto (solo en memoria, se manda a la IA únicamente cuando te llaman) ---------- */
 const PRESENCE_RE = /^(est[aá]s?( ah[ií]| por ah[ií]| despiert[oa]| escuchando)?|me (escuchas|oyes|copias|o[ií]s)|hola|buen[oa]s( d[ií]as| tardes| noches)?|sigues( ah[ií])?|qu[eé] tal|ah[ií])\W*$/i;
-const APP_VER = '4.2 · 15 nov';
+const APP_VER = '4.3 · 23 dic';
 // avisa si hay una versión más nueva publicada (el navegador a veces conserva la anterior)
-setTimeout(async () => { try { const r = await fetch('version.txt?ts=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = (await r.text()).trim(); if (v && v.length < 30 && v !== APP_VER) { micNote('Hay una versión nueva (' + v + '). Recarga la página para usarla.', 12000); logLine('i', 'Versión nueva disponible: ' + v); } } catch (e) {} }, 4000);
+if (location.protocol !== 'file:') setTimeout(async () => { try { const r = await fetch('version.txt?ts=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const v = (await r.text()).trim(); if (v && v.length < 30 && v !== APP_VER) { micNote('Hay una versión nueva (' + v + '). Recarga la página para usarla.', 12000); logLine('i', 'Versión nueva disponible: ' + v); } } catch (e) {} }, 4000);
 const Table = {
   items: [], lastVoice: 0, convoStart: 0,
   touch() { const n = Date.now(); if (n - this.lastVoice > 6000) this.convoStart = n; this.lastVoice = n; },
@@ -3861,8 +4007,218 @@ const Overlap = {
     Josi.speak(pick(['Uno a la vez, que así no les entiendo ni la mitad.', 'Epa, que estoy escuchando a todos juntos. De a uno, por favor.', 'Si hablan todos a la vez me pierdo. De a uno, que no tengo tantas orejas.']), true);
   },
 };
+/* ---------- Bloque 11 · despertar por voz: «Hola Josi», «Buenos días», o la frase que tú elijas ---------- */
+// minúsculas y sin tildes, conservando el largo: los índices sirven también en el texto original
+const flat = s => String(s || '').normalize('NFC').toLowerCase().replace(/[áàäâã]/g, 'a').replace(/[éèëê]/g, 'e').replace(/[íìïî]/g, 'i').replace(/[óòöôõ]/g, 'o').replace(/[úùüû]/g, 'u').replace(/ñ/g, 'n');
+const WakeWord = {
+  CALL: '(?:hola|ola|oye|oiga|hey|ey|ok|okey|okay|escucha|despierta|saludos|(?:muy )?buen(?:os)? dias?|(?:muy )?buenas(?: tardes| noches)?)',
+  HI: /^(?:hola|ola|saludos|despierta|(?:muy )?buen)/,
+  BARE: /^[\s¡!]*(?:muy )?(?:buen dia|buenos dias|buenas tardes|buenas noches|despierta)[\s.,!]*$/,
+  lastBare: -1e9,
+  // nombre dicho solo, y lo que el reconocedor suele escribir en su lugar cuando hay un saludo delante
+  names() {
+    const n = flat(botName()).replace(/[^a-z\s]/g, '').trim();
+    if (!n || n === 'josi') return { solo: '(?:[jyh]|ll)o+s+h?(?:i+|y|ie|ey|ee)', trasSaludo: '(?:[jyh]|ll)o+(?:s+h?|c|z)(?:i+|y|ie|ey|e+)|yo si|hoy si|josue' };
+    const b = n.split(/\s+/).join('[\\s\\-]*'); return { solo: b, trasSaludo: b };
+  },
+  phrases() { return String(S.wakePhrases || '').split(/[,;\n]/).map(x => flat(x).replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim()).filter(x => x.length >= 4).slice(0, 6); },
+  /* Devuelve el tramo que despierta: [texto] con index, saludo (hola, buenos días…) y solo (saludo sin nombre). */
+  find(text, isFinal) {
+    const f = flat(text), N = this.names(), hit = (m, o) => Object.assign([m[0]], { index: m.index, hi: '', solo: false }, o);
+    let m = f.match(new RegExp('\\b(' + this.CALL + ')[\\s,.!¡]+(?:(?:el|la|mi|amigo|querido) )?(?:' + N.trasSaludo + ')\\b'));
+    if (m) return hit(m, { hi: this.HI.test(m[1]) ? m[1] : '' });
+    m = f.match(new RegExp('\\b(?:' + N.solo + ')\\b')); if (m) return hit(m);
+    if (NATIVE && /^jos[ei]$/.test(flat(botName()).replace('josi', 'jose'))) { m = f.match(/^\s*jose\b/); if (m) return hit(m); }   // el modelo sin conexión no conoce «Josi» y escribe «José»
+    for (const p of this.phrases()) { m = f.match(new RegExp('\\b' + p.replace(/ /g, '[\\s,]+') + '\\b')); if (m) return hit(m); }
+    // «Buenos días» a secas: solo si es toda la frase, el auto está en silencio y no saludó hace poco
+    if (isFinal && S.wakeGreet !== false && this.BARE.test(f) && performance.now() - this.lastBare > 600000 && Table.words(60) < 10) { m = f.match(/\S.*/); this.lastBare = performance.now(); return hit(m, { hi: f.trim(), solo: true }); }
+    return null;
+  },
+};
+/* ---------- Saludo con lo útil del día (la primera vez) y corto las siguientes ---------- */
+const Brief = {
+  hi(kind) {
+    const nm = S.userName || 'amigo', day = new Date().toLocaleDateString('en-CA'), g = /buen/.test(flat(kind)) ? greetWord() : 'Hola';
+    if (S.lastHi === day) return pick([`${g}, ${nm}. Dime.`, `${g}. ¿En qué te ayudo?`, `Aquí estoy, ${nm}. Te escucho.`]);
+    S.lastHi = day; saveSettings();
+    const it = [], V = App.vals || {}, d = new Date(), n = Remind.pending().filter(r => r.ts && new Date(r.ts).toLocaleDateString('en-CA') === day).length;
+    it.push(`Son las ${d.getHours() % 12 || 12}${d.getMinutes() ? ' y ' + d.getMinutes() : ' en punto'}.`);
+    if (n) it.push(n === 1 ? 'Tienes un recordatorio para hoy.' : `Tienes ${n} recordatorios para hoy.`);
+    if (App.connected && V.fuel != null && V.fuel < 15) it.push(`El tanque está al ${Math.round(V.fuel)} por ciento, conviene cargar.`);
+    else if (App.connected && V.coolant != null && V.coolant < 55) it.push('El motor está frío, salgamos suave.');
+    if (it.length < 3) { const t = App.trips.find(x => !x.sim && x.kmpl); if (t) it.push(`Tu último viaje rindió ${sayNum(Units.econ(t.kmpl))} ${Units.econLabel() === 'km/L' ? 'kilómetros por litro' : Units.econLabel()}.`); }
+    return `${greetWord()}, ${nm}. ${it.join(' ')} ¿En qué te ayudo?`;
+  },
+};
+/* ---------- Lo que Josi guarda para ti: listas, recordatorios, órdenes aprendidas y preguntas frecuentes (solo en este aparato) ---------- */
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const Notes = {
+  KEY: 'josi.notes.v1', list: store.get('josi.notes.v1', []), save() { store.set(this.KEY, this.list); },
+  name(l) { return flat(l).replace(/^(?:la |mi |el )?(?:lista )?(?:de )?(?:las |los |la |el )?/, '').replace(/[^a-z0-9 ]/g, '').trim().slice(0, 24) || 'compras'; },
+  of(l) { l = this.name(l); return this.list.filter(x => x.l === l); },
+  add(t, l) {
+    l = this.name(l); let n = 0;
+    for (const p of String(t || '').split(/\s*,\s*|\s+y\s+(?=\S+$)/)) { const x = p.trim().slice(0, 90); if (x.length < 2 || Memory.bad(x) || this.of(l).some(i => flat(i.t) === flat(x))) continue; this.list.unshift({ id: newId(), l, t: x, ts: Date.now() }); n++; }
+    this.list.length = Math.min(this.list.length, 200); this.save(); return n;
+  },
+  del(t, l) { const k = flat(t).trim(), b = this.list.length; if (k.length < 2) return 0; this.list = this.list.filter(x => !((!l || x.l === this.name(l)) && flat(x.t).includes(k))); this.save(); return b - this.list.length; },
+  clear(l) { l = this.name(l); const b = this.list.length; this.list = this.list.filter(x => x.l !== l); this.save(); return b - this.list.length; },
+};
+const Remind = {
+  KEY: 'josi.reminders.v1', list: store.get('josi.reminders.v1', []), save() { store.set(this.KEY, this.list); }, connT: 0,
+  pending() { return this.list.filter(r => !r.done); },
+  add(t, o) { t = String(t || '').trim().slice(0, 120); this.list.push({ id: newId(), t, ts: o.ts || 0, salir: !!o.salir, timer: !!o.timer, at: Date.now() }); this.list = this.list.filter(r => !r.done).slice(-40); this.save(); },
+  when(r) { if (r.salir) return 'al salir'; const d = new Date(r.ts), k = d.toLocaleDateString('en-CA'), n = new Date(); return (k === n.toLocaleDateString('en-CA') ? '' : k === new Date(+n + 864e5).toLocaleDateString('en-CA') ? 'mañana ' : d.toLocaleDateString(LOC, { weekday: 'long', day: 'numeric' }) + ' ') + 'a las ' + d.toLocaleTimeString(LOC, { hour: 'numeric', minute: '2-digit' }); },
+  async tick() {
+    if (!App.connected) this.connT = 0; else if (!this.connT) this.connT = Date.now();
+    const n = Date.now(), r = this.pending().find(x => x.salir ? this.connT && n - this.connT > 9000 : x.ts && x.ts <= n);
+    if (!r || Talk.busy || Voice.speaking || App.prompt || SR_ACTIVE) return;
+    r.done = true; this.save(); const late = r.ts && n - r.ts > 180000, nm = S.userName || '';
+    const say = r.timer && !r.t ? 'Se cumplió el tiempo.' : late ? `${nm}, quedó pendiente ${this.when(r)}: ${r.t}.` : `${nm}, me pediste recordarte: ${r.t}.`;
+    toast('⏰ ' + (r.t || 'Tiempo cumplido')); App.alert = { text: '⏰ ' + (r.t || 'Tiempo cumplido'), until: performance.now() + 15000 }; App.dirty = true;
+    if (Live.on) { Live.notice('Recuérdale ahora, en una frase: ' + (r.t || 'se cumplió el temporizador')); return; }
+    Talk.busy = true; try { Talk.beep(); await speakAwait(say.replace(/^, /, '')); } finally { Talk.busy = false; Talk.resumeWake(); }
+  },
+};
+const Cmds = {
+  KEY: 'josi.cmds.v1', list: store.get('josi.cmds.v1', []), save() { store.set(this.KEY, this.list); },
+  cl(s) { return flat(s).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); },
+  add(f, o) { const k = this.cl(f); o = String(o || '').trim().replace(/^[«"'\s]+|[»"'\s.]+$/g, '').slice(0, 160); if (k.length < 3 || o.length < 2 || Memory.bad(o)) return false; this.list = this.list.filter(c => this.cl(c.f) !== k); this.list.unshift({ f: String(f).trim().replace(/^[«"']+|[»"'.,]+$/g, '').slice(0, 60), o, ts: Date.now() }); this.list.length = Math.min(this.list.length, 40); this.save(); return true; },
+  del(f) { const k = this.cl(f), b = this.list.length; this.list = this.list.filter(c => !(k.length > 2 && this.cl(c.f).includes(k))); this.save(); return b - this.list.length; },
+  match(q) { const t = this.cl(q); return this.list.find(c => { const k = this.cl(c.f); return t === k || (k.includes(' ') && (' ' + t + ' ').includes(' ' + k + ' ') && t.split(' ').length <= k.split(' ').length + 2); }) || null; },
+};
+const Asks = {
+  KEY: 'josi.asks.v1', d: store.get('josi.asks.v1', {}),
+  BASE: ['¿Cómo está el auto?', '¿Cuánto gasté este mes?', 'Recuérdame en 20 minutos descansar', '¿Cuál es mi ruta más frecuente?', 'Agrega leche a mi lista', '¿Qué puedes hacer?'],
+  add(q) { q = String(q || '').trim(); const w = q.split(/\s+/).length; if (w < 2 || w > 9 || q.length > 46 || CVSENS.test(q) || Memory.bad(q)) return; const k = Cmds.cl(q), e = this.d[k] || { t: q.charAt(0).toUpperCase() + q.slice(1), n: 0 }; e.n++; e.ts = Date.now(); this.d[k] = e; const ks = Object.keys(this.d); if (ks.length > 60) delete this.d[ks.sort((a, b) => this.d[a].ts - this.d[b].ts)[0]]; store.set(this.KEY, this.d); },
+  top(n = 5) { const mine = Object.values(this.d).filter(x => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 2).map(x => x.t); return [...new Set([...mine, ...this.BASE])].slice(0, n); },
+};
+/* ---------- Horas y cantidades dichas en español ---------- */
+const NUM_ES = { un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, diecisiete: 17, dieciocho: 18, diecinueve: 19, veinte: 20, veinticinco: 25, treinta: 30, cuarenta: 40, cincuenta: 50, sesenta: 60, setenta: 70, ochenta: 80, noventa: 90, cien: 100 };
+const NW = '\\d+(?:[.,]\\d+)?|(?:' + Object.keys(NUM_ES).sort((a, b) => b.length - a.length).join('|') + ')(?: y (?:un[oa]?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\\b)?';
+const numEs = s => { s = flat(s).trim(); if (/^\d/.test(s)) return parseFloat(s.replace(',', '.')); return s.split(' y ').reduce((a, w) => a + (NUM_ES[w] || 0), 0) || null; };
+function parseWhen(txt, now = new Date()) {
+  const f = flat(txt); let m = f.match(new RegExp('\\b(?:en|dentro de|de|por)\\s+(?:unos |unas )?(?:(media) hora|(' + NW + ')\\s*(segundos?|minutos?|min|horas?)(\\s+y\\s+media)?)\\b'));
+  if (m) { const u = m[3] || '', k = /^h/.test(u) ? 60 : /^s/.test(u) ? 1 / 60 : 1, min = m[1] ? 30 : numEs(m[2]) * k + (m[4] ? k / 2 : 0); if (!(min > 0) || min > 10080) return null; return { ts: +now + min * 60000, min, a: m.index, b: m.index + m[0].length }; }
+  m = f.match(new RegExp('\\b(?:manana )?a las? (' + NW + ')(?:(?::| con )(\\d{2})| y (media|cuarto))?(?:\\s*(?:de la (manana|tarde|noche)|del (medio ?dia)|([ap])\\.? ?m\\.?))?(?! ?\\d)(?: (?:de )?(manana)\\b)?'));
+  if (!m) return null;
+  let h, mi = m[2] ? +m[2] : m[3] === 'media' ? 30 : m[3] ? 15 : 0; const p = m[1].split(' y '); h = numEs(p[0]); if (p[1]) mi = numEs(p[1]); if (h == null || h > 23 || mi > 59) return null;
+  const tom = /^manana/.test(m[0]) || !!m[7] || /(?:^|[^a-z])(?<!de la )manana\b/.test(f.slice(0, m.index) + f.slice(m.index + m[0].length)), per = m[4] || (m[5] ? 'tarde' : m[6] === 'p' ? 'tarde' : m[6] === 'a' ? 'manana' : '');
+  const at = (hh, add) => { const d = new Date(now); d.setDate(d.getDate() + add); d.setHours(hh, mi, 0, 0); return +d; };
+  if (per === 'manana') h = h % 12; else if (per && h < 12) h += 12;
+  let ts;
+  if (tom) ts = at(per || h > 12 ? h : h >= 1 && h <= 5 ? h + 12 : h, 1);
+  else if (per || h > 12) { ts = at(h, 0); if (ts <= +now) ts = at(h, 1); }
+  else ts = [at(h, 0), at(h % 12 + 12, 0), at(h, 1)].find(x => x > +now);
+  return { ts, a: m.index, b: m.index + m[0].length };
+}
+/* ---------- Herramientas de Josi: las mismas para la IA, la voz en vivo y las órdenes sin internet ---------- */
+const COLORS_ES = { dorado: '#e3c27a', oro: '#e3c27a', rojo: '#ff4a3d', naranja: '#f0a240', ambar: '#f0a240', azul: '#4cb4f5', celeste: '#4cb4f5', verde: '#5fd39a', morado: '#a58bff', violeta: '#a58bff', lila: '#a58bff', turquesa: '#38e0d0', rosado: '#ff6fb1', rosa: '#ff6fb1', automatico: '', auto: '' };
+const THEME_ES = { estandar: 'estandar', normal: 'estandar', luxury: 'luxury', lujo: 'luxury', elegante: 'luxury', sport: 'sport', deportivo: 'sport', classic: 'classic', clasico: 'classic', nightdrive: 'nightdrive', nocturno: 'nightdrive', noche: 'nightdrive' };
+function openExt(url, title, btn) {
+  document.getElementById('extCard')?.remove(); const c = document.createElement('div'); c.id = 'extCard';
+  c.innerHTML = `<span class="ec-i">${ico('pin')}</span><div><b>${esc(title)}</b><span>Toca para abrirlo</span></div><a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener">${esc(btn)}</a><button class="btn icon" aria-label="Cerrar">${ico('x')}</button>`;
+  document.body.appendChild(c); const bye = () => c.remove(); c.querySelector('button').onclick = bye; c.querySelector('a').addEventListener('click', () => setTimeout(bye, 300)); setTimeout(bye, 45000);
+}
+function carStatus() {
+  const V = App.vals || {}, on = (V.rpm || 0) > 300, out = [], add = (k, label, val, tone, say) => out.push({ k, label, val, tone, say });
+  if (!App.connected || App.transport?.kind === 'gps') return out;
+  if (V.coolant != null) { const c = Math.round(V.coolant); add('temp', 'Motor', c + ' °C', c > 105 ? 'crit' : c > 98 ? 'warn' : c < 60 ? 'info' : 'good', c > 105 ? `el motor está a ${c} grados, demasiado caliente: detente en un lugar seguro` : c < 60 ? `el motor está a ${c} grados, todavía frío` : `el motor está a ${c} grados, normal`); }
+  if (V.volt != null) { const v = V.volt, low = on ? v < 13.2 : v < 12.2; add('bolt', 'Batería', fmt(v, 1) + ' V', low ? 'warn' : v > 15.2 ? 'crit' : 'good', low ? `la batería marca ${sayNum(v)} voltios, un poco baja` : v > 15.2 ? `el voltaje está alto, ${sayNum(v)}` : `la batería marca ${sayNum(v)} voltios, bien`); }
+  if (V.fuel != null) { const p = Math.round(V.fuel); add('tank', 'Tanque', p + ' %', p < 10 ? 'crit' : p < 20 ? 'warn' : 'good', `el tanque está al ${p} por ciento`); }
+  if (V.status != null) { const mil = !!(V.status & 0x80), n = V.status & 0x7f; add('tabDiag', 'Check engine', mil ? 'Encendido' : n ? n + ' cód.' : 'Apagado', mil ? 'crit' : n ? 'warn' : 'good', mil ? 'la luz de check engine está encendida' : n ? `hay ${n} ${n === 1 ? 'código guardado' : 'códigos guardados'}` : 'no hay luz de check engine'); }
+  return out;
+}
+const Skills = {
+  T: {
+    cambiar_tema: { d: 'Cambia el tema visual de la app', p: { valor: 'estandar, luxury, sport, classic o nightdrive' }, run: a => { const k = THEME_ES[flat(a.valor).replace(/\s/g, '')]; if (!k) return '!Tengo los temas Estándar, Luxury, Sport, Classic y Night Drive.'; S.theme = k; saveSettings(); applyTheme(); App.tab !== 'live' && renderView(); return `Listo, tema ${THEMES[k][0]}.`; } },
+    cambiar_color: { d: 'Cambia el color de acento', p: { valor: Object.keys(COLORS_ES).join(', ') }, run: a => { const k = flat(a.valor).trim(); if (!(k in COLORS_ES)) return '!Ese color no lo tengo. Prueba dorado, rojo, naranja, azul, verde, morado, turquesa o rosado.'; S.accent = COLORS_ES[k]; saveSettings(); applyTheme(); renderView(); return S.accent ? `Listo, color ${a.valor}.` : 'Listo, vuelvo al color del tema.'; } },
+    limite_velocidad: { d: 'Fija la velocidad máxima deseada para avisar', p: { valor: 'número en la unidad de velocidad del usuario' }, run: a => { const v = numEs(a.valor), k = v / Units.speed(1); if (!v || k < 30 || k > 200) return '!Dime una velocidad entre 30 y 200 kilómetros por hora.'; S.speedLimit = Math.round(k); saveSettings(); return `Anotado: te aviso si pasas de ${Math.round(v)}.`; } },
+    ritmo_voz: { d: 'Cambia la velocidad con que hablas', p: { valor: 'lento, normal o rapido' }, run: a => { const k = flat(a.valor); S.voiceRate = /len|despac/.test(k) ? 0.88 : /rap/.test(k) ? 1.15 : 1; saveSettings(); return S.voiceRate < 1 ? 'Está bien, hablo más despacio.' : S.voiceRate > 1 ? 'Listo, hablo más rápido.' : 'Listo, velocidad normal.'; } },
+    precio_gasolina: { d: 'Actualiza el precio de la gasolina', p: { valor: 'número' }, run: a => { const v = numEs(a.valor); if (!(v > 0)) return '!No entendí el precio.'; S.price = v; saveSettings(); return `Anotado: ${Units.perGal ? 'galón' : 'litro'} a ${sayNum(v, 2)}.`; } },
+    recordatorio: { d: 'Crea un recordatorio o temporizador. Usa minutos, u hora, o valor=al_salir para avisar la próxima vez que se conecte al auto', p: { texto: 'qué recordar', minutos: 'dentro de cuántos minutos', hora: 'HH:MM de 24 horas', valor: 'al_salir' }, run: a => {
+      const t = String(a.texto || '').trim(); if (/salir|conect|subir/.test(flat(a.valor))) { Remind.add(t, { salir: true }); return `Te lo recuerdo la próxima vez que salgamos: ${t}.`; }
+      let ts = 0; const min = parseFloat(a.minutos); if (min > 0) ts = Date.now() + min * 60000; else { const h = String(a.hora || '').match(/^(\d{1,2}):(\d{2})$/); if (h && +h[1] < 24 && +h[2] < 60) { const d = new Date(); d.setHours(+h[1], +h[2], 0, 0); ts = +d <= Date.now() ? +d + 864e5 : +d; } }
+      if (!ts) return '!¿Para cuándo? Dime, por ejemplo, «en veinte minutos» o «a las cinco».'; Remind.add(t, { ts, timer: !t }); return `Anotado. Te aviso ${min > 0 ? 'en ' + sayMin(min) : Remind.when({ ts })}${t ? ': ' + t : ''}.`; } },
+    ver_recordatorios: { d: 'Dice los recordatorios pendientes', q: 1, run: () => { const p = Remind.pending(); return p.length ? `Tienes ${p.length === 1 ? 'un pendiente' : p.length + ' pendientes'}: ${p.slice(0, 4).map(r => (r.t || 'temporizador') + ', ' + Remind.when(r)).join('; ')}.` : 'No tienes recordatorios pendientes.'; } },
+    cancelar_recordatorio: { d: 'Cancela recordatorios; texto vacío cancela todos', p: { texto: 'palabra del recordatorio' }, run: a => { const k = flat(a.texto).trim(), n = Remind.pending().filter(r => !k || flat(r.t).includes(k)); n.forEach(r => { r.done = true; }); Remind.save(); return n.length ? (n.length === 1 ? 'Listo, cancelado.' : `Listo, cancelé ${n.length}.`) : '!No encontré ese recordatorio.'; } },
+    lista_agregar: { d: 'Agrega algo a una lista (compras, pendientes, mantenimiento del auto…)', p: { texto: 'qué agregar, separado por comas', lista: 'nombre de la lista; compras por defecto' }, run: a => { const l = Notes.name(a.lista), n = Notes.add(a.texto, l); return n ? `Anotado en ${l}: ${a.texto}.` : `!Eso ya estaba en ${l}.`; } },
+    lista_leer: { d: 'Lee una lista guardada', q: 1, p: { lista: 'nombre de la lista' }, run: a => { const l = Notes.name(a.lista), x = Notes.of(l); if (!x.length) return `Tu lista de ${l} está vacía.`; return `En ${l} tienes: ${x.slice(0, 8).map(i => i.t + (l === 'mantenimiento' ? ', ' + Convo.when(i.ts) : '')).join('; ')}${x.length > 8 ? ' y ' + (x.length - 8) + ' más' : ''}.`; } },
+    lista_quitar: { d: 'Quita algo de una lista; texto "todo" la vacía', p: { texto: 'qué quitar', lista: 'nombre de la lista' }, run: a => { const n = /^tod[oa]s?$/.test(flat(a.texto).trim()) ? Notes.clear(a.lista) : Notes.del(a.texto, a.lista); return n ? 'Listo, lo quité.' : '!No encontré eso en la lista.'; } },
+    navegar: { d: 'Prepara la ruta a un destino en Google Maps', p: { texto: 'destino: lugar guardado, negocio o dirección' }, run: a => {
+      const t = String(a.texto || '').trim().replace(/[.?!]+$/, ''); if (t.length < 2) return '!¿A dónde vamos?'; const k = normName(t), p = Places.byName(t, false) || Spots.list.find(x => k.length > 2 && normName(x.name).includes(k));
+      openExt('https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=' + (p && p.lat != null ? p.lat.toFixed(6) + ',' + p.lon.toFixed(6) : encodeURIComponent(t)), 'Ruta ' + toPhrase(p ? p.name : t), 'Abrir Maps'); return `Lista la ruta ${toPhrase(p ? p.name : t)}. Toca el botón para abrirla en Maps.`; } },
+    abrir_pantalla: { d: 'Muestra una pantalla de la app', solo: 'texto', p: { valor: 'en vivo, viajes, rutas, diagnostico o ajustes' }, run: a => { const t = navTarget(a.valor); if (!t) return '!Puedo mostrarte En vivo, Viajes, Rutas, Diagnóstico o Ajustes.'; setTab(t); return `Listo, te muestro ${NAV_NAMES[t]}.`; } },
+    aprender_comando: { d: 'Aprende una orden propia: cuando el usuario diga la frase, se ejecuta la orden como si la hubiera dicho. Para que respondas un texto fijo, la orden empieza con «di»', p: { frase: 'lo que dirá', orden: 'lo que debes hacer' }, run: a => Cmds.add(a.frase, a.orden) ? `Aprendido. Cuando digas «${String(a.frase).trim()}», lo hago.` : '!No pude aprender eso. Dímelo así: cuando diga modo carretera, cambia al tema sport.' },
+    olvidar_comando: { d: 'Olvida una orden aprendida', p: { frase: 'la frase' }, run: a => Cmds.del(a.frase) ? 'Listo, olvidé esa orden.' : '!No tengo esa orden aprendida.' },
+    estado_del_auto: { d: 'Resume el estado del auto con los sensores', q: 1, run: () => { const s = carStatus(); if (!s.length) return 'Ahora no estoy conectado al auto, así que no puedo ver sus sensores.'; const bad = s.filter(x => x.tone === 'crit' || x.tone === 'warn'); const t = (bad.length ? bad : s).map(x => x.say).join('; '); return (bad.length ? 'Ojo con esto: ' : 'Todo se ve bien: ') + t + '.'; } },
+    revisar_codigos: { d: 'Lee los códigos de falla del auto (solo lectura)', q: 1, run: async () => { if (!App.connected || !App.elm) return 'Para leer códigos necesito estar conectado al adaptador del auto.'; const c = await App.elm.readDTCs('03'), p = await App.elm.readDTCs('07'); if (c == null) return 'El auto no respondió a la lectura de códigos.'; const all = [...new Set([...c, ...(p || [])])]; return all.length ? `Encontré ${all.length === 1 ? 'un código' : all.length + ' códigos'}: ${all.slice(0, 3).map(x => x.split('').join(' ') + ', ' + dtcDesc(x)).join('; ')}. Es una orientación, confírmalo con un mecánico.` : 'No hay códigos de falla guardados.'; } },
+  },
+  async run(name, args) { const k = this.T[name]; if (!k) return null; let r; try { r = await k.run(args || {}); } catch (e) { logLine('!', 'Herramienta ' + name + ': ' + e.message); r = '!No pude hacer eso.'; } const bad = r[0] === '!'; logLine('i', 'Herramienta: ' + name + (bad ? ' (sin efecto)' : '')); App.dirty = true; return { ok: !bad, say: bad ? r.slice(1) : r, q: !!k.q }; },
+  prompt() { return Object.entries(this.T).map(([n, k]) => `${n}(${Object.keys(k.p || {}).join(', ')}): ${k.d}${k.p?.valor ? ' [valor: ' + k.p.valor + ']' : ''}`).join('. '); },
+  schema() { const pr = { nombre: { type: 'STRING' } }; for (const k of Object.values(this.T)) for (const p in k.p || {}) pr[p] = { type: 'STRING' }; return { type: 'ARRAY', items: { type: 'OBJECT', properties: pr, required: ['nombre'] } }; },
+  decls() { return Object.entries(this.T).filter(([, k]) => !k.solo).map(([name, k]) => ({ name, description: k.d, ...(k.p ? { parameters: { type: 'OBJECT', properties: Object.fromEntries(Object.entries(k.p).map(([p, d]) => [p, { type: 'STRING', description: d }])) } } : {}) })); },
+  ctx() { const L = {}; for (const x of Notes.list) (L[x.l] = L[x.l] || []).length < 12 && L[x.l].push(x.t); const r = Remind.pending(), o = {}; if (Object.keys(L).length) o.listas = L; if (r.length) o.recordatorios = r.slice(0, 8).map(x => (x.t || 'temporizador') + ' (' + Remind.when(x) + ')'); if (Cmds.list.length) o.ordenes_aprendidas = Cmds.list.slice(0, 12).map(c => c.f); return Object.keys(o).length ? o : undefined; },
+  /* Órdenes claras que se resuelven aquí mismo, al instante y sin internet. Devuelve [herramienta, argumentos], un texto, o null si le toca a la IA. */
+  parse(q) {
+    const o = String(q || '').normalize('NFC').replace(/[¿?¡!]/g, '').replace(/[\s.]+$/, '').trim(), t = flat(o); let m; const cut = (i, n) => o.slice(i, n).trim();
+    // enseñar: «cuando diga modo carretera, cambia al tema sport»
+    if ((m = t.match(/^(?:quiero que |aprende(?: que| esto)?[ ,:]*)*(?:cuando|si) (?:yo )?(?:te )?(?:diga|digo|digamos)[ ,:]+/))) {
+      const rest = o.slice(m[0].length), rf = t.slice(m[0].length), V = 'haz|hagas|pon|pongas|ponte|abre|abras|muestra|muestres|muestrame|cambia|cambies|responde|respondas|contesta|contestes|di|digas|inicia|inicies|termina|termines|marca|marques|llevame|navega|recuerdame|activa|actives|agrega|agregues|lee|leas|dime|significa|quiere decir', s = rf.match(new RegExp('[ ,:]+(?:entonces |tu |quiero que |que |es )*(' + V + ')\\b'));
+      if (s && s.index > 1) { const SUB = { hagas: 'haz', pongas: 'pon', abras: 'abre', muestres: 'muestra', cambies: 'cambia', respondas: 'di', responde: 'di', contesta: 'di', contestes: 'di', digas: 'di', inicies: 'inicia', termines: 'termina', marques: 'marca', actives: 'activa', agregues: 'agrega', leas: 'lee' }, v = s[1], tail = rest.slice(s.index + s[0].length).replace(/^[ ,:]+(?:que )?/, '').trim(), ord = /^(?:significa|quiere decir|haz|hagas)$/.test(v) && tail ? tail : (SUB[v] || v) + ' ' + tail; return ['aprender_comando', { frase: rest.slice(0, s.index), orden: ord }]; }
+      return null;
+    }
+    if ((m = t.match(/^(?:olvida|borra|elimina) (?:la |el )?(?:orden|comando|atajo)(?: de)? (.+)$/))) return ['olvidar_comando', { frase: m[1] }];
+    // recordatorios y temporizadores
+    if (/^(?:cancela|quita|borra|elimina)\b.*\b(?:recordatorios?|temporizador(?:es)?|alarmas?)\b/.test(t)) { m = t.match(/(?:recordatorio|temporizador|alarma) (?:de |del |para )?(.+)$/); return ['cancelar_recordatorio', { texto: m ? m[1].replace(/^(?:el|la|los|las) /, '') : '' }]; }
+    if (/\b(?:que|cuales|tengo|dime|lee)\b.*\b(?:recordatorios|alarmas|temporizadores)\b/.test(t)) return ['ver_recordatorios', {}];
+    if ((m = t.match(/^(?:por favor )?(?:me )?(?:recuerdame|recuerdanos|acuerdame|hazme acordar|avisame|despiertame|(?:pon|ponme|crea|activa|inicia) (?:un |una )?(?:temporizador|recordatorio|alarma|cronometro)|temporizador|alarma)\b/))) {
+      const sal = t.match(/\b(?:cuando (?:me suba|suba|salga|salgamos|conecte|arranque|maneje)(?: al (?:auto|carro))?|al (?:salir|subir|arrancar|conectar)(?: al (?:auto|carro))?|la proxima vez que (?:salga|salgamos|maneje))\b/), w = sal ? { a: sal.index, b: sal.index + sal[0].length } : parseWhen(o);
+      if (w) { const txt = (o.slice(m[0].length, Math.max(m[0].length, w.a)) + ' ' + o.slice(w.b)).replace(/\s+/g, ' ').replace(/^[\s,:]*(?:(?:mañana|hoy)\s+)?(?:que |de |para |sobre )?(?:que )?/i, '').replace(/\s+(?:mañana|hoy|que|para|de)\s*$/i, '').replace(/^[\s,]+|[\s,]+$/g, '');
+        if (sal) return ['recordatorio', { texto: txt, valor: 'al_salir' }]; if (w.min) return ['recordatorio', { texto: txt, minutos: w.min }]; return { add: txt, ts: w.ts }; }
+      if (/^avisame/.test(t) && (m = t.match(new RegExp('(?:paso|pase|pasamos|supero|supere) (?:de |los |las )*(' + NW + ')')))) return ['limite_velocidad', { valor: m[1] }];
+      return null;
+    }
+    if ((m = t.match(new RegExp('\\b(?:limite|velocidad maxima)\\b.*?\\b(' + NW + ')\\b'))) && /^(?:pon|cambia|fija|sube|baja|mi|el|limite|velocidad)/.test(t)) return ['limite_velocidad', { valor: m[1] }];
+    // listas
+    if ((m = t.match(/^(?:vacia|limpia|borra) (?:toda )?(?:la |mi )?lista(?: (.+))?$/))) return ['lista_quitar', { texto: 'todo', lista: m[1] }];
+    if ((m = t.match(/^(?:agrega|agregame|anade|apunta|apuntame|anota|anotame|pon|ponme|suma) (.+?) (?:a|en) (?:la |mi )?lista(?: (.+))?$/))) { const i = t.indexOf(m[1]); return ['lista_agregar', { texto: cut(i, i + m[1].length), lista: m[2] }]; }
+    if ((m = t.match(/^(?:quita|borra|elimina|tacha|saca) (.+?) de (?:la |mi )?lista(?: (.+))?$/))) return ['lista_quitar', { texto: m[1].replace(/^(?:el|la|los|las) /, ''), lista: m[2] }];
+    if ((m = t.match(/^(?:que (?:hay|tengo)(?: anotado)? en|leeme|lee|dime|muestrame|cual es) (?:la |mi )?lista(?: (.+))?$/))) return ['lista_leer', { lista: m[1] }];
+    if ((m = t.match(/^(?:hoy |ayer )?(?:hice|le hice|hicimos)(?: el| un)? ((?:cambio|mantenimiento|alineamiento|balanceo|afinamiento|rotacion)\b.*)$/))) { const i = t.indexOf(m[1]); return ['lista_agregar', { texto: cut(i, i + m[1].length), lista: 'mantenimiento' }]; }
+    if (/\bcuando\b.*\b(?:ultimo|ultima)\b.*\b(?:cambio de aceite|mantenimiento|afinamiento|alineamiento)\b/.test(t) && Notes.of('mantenimiento').length) return ['lista_leer', { lista: 'mantenimiento' }];
+    // apariencia y voz
+    if ((m = t.match(/\b(?:tema|modo|estilo)\b.*?\b(estandar|luxury|lujo|elegante|sport|deportivo|classic|clasico|night ?drive|nocturno|noche)\b/)) && !/^(?:que|cual|como)\b/.test(t)) return ['cambiar_tema', { valor: m[1].replace(' ', '') }];
+    if ((m = t.match(new RegExp('^(?:pon|ponlo|ponte|ponme|cambia|cambialo|usa|quiero)\\b.*?\\b(?:color|en|a|de)\\b.*?\\b(' + Object.keys(COLORS_ES).join('|') + ')$')))) return ['cambiar_color', { valor: m[1] }];
+    if ((m = t.match(/^(?:puedes hablar|hablame|habla) (?:un poco )?(?:mas )?(lento|despacio|rapido|velocidad normal)$/))) return ['ritmo_voz', { valor: m[1] }];
+    if ((m = t.match(new RegExp('^(?:pon |cambia |actualiza |ahora )?(?:el |la )?(?:precio (?:de la gasolina|del galon|del litro)|gasolina|galon)\\b.*?\\b(?:a|en|es|esta a|cuesta|vale)\\s+(' + NW + ')\\b')))) return ['precio_gasolina', { valor: m[1] }];
+    // auto y navegación
+    if (/\b(?:lee|leer|leeme|revisa|escanea|busca|hay|tiene|tengo)\b.*\b(?:codigos?|check engine|averias?|fallas? (?:del|en el) (?:auto|carro|motor))\b/.test(t)) return ['revisar_codigos', {}];
+    if (/^(?:como (?:esta|anda|va|ves|se encuentra)|estado de?|revisa|chequea) (?:el |al |del |mi |l )?(?:auto|carro|coche|vehiculo)$/.test(t)) return ['estado_del_auto', {}];
+    if ((m = t.match(/^(?:abre|abreme|muestra|muestrame|ve a|ir a|pasa a|quiero ver|ponme|llevame a) (?:la |el |los |las |mis )?(?:pestana |pantalla )?(?:de )?(en vivo|inicio|viajes|rutas|mapa|diagnostico|ajustes|configuracion)$/))) return ['abrir_pantalla', { valor: m[1] }];
+    if ((m = t.match(/^(?:llevame|navega|guiame|dirigeme|como llego|pon (?:la )?ruta|(?:abre|abreme) (?:el )?(?:maps|waze|google maps)(?: para ir)?) (?:hasta |hacia |para |a |al )+(.+)$/))) return ['navegar', { texto: cut(t.length - m[1].length) }];
+    return null;
+  },
+  chat(q) {
+    const t = flat(q).replace(/[¿?¡!.,]/g, '').trim(), d = new Date();
+    if (/^(?:dime )?(?:la hora|que hora es|que horas son|la hora por favor)$/.test(t)) return `Son las ${d.getHours() % 12 || 12}${d.getMinutes() ? ' y ' + d.getMinutes() : ' en punto'}.`;
+    if (/^(?:que (?:dia|fecha) es(?: hoy)?|a (?:que|cuanto) (?:dia |fecha )?estamos|que dia estamos)$/.test(t)) return `Hoy es ${d.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' })}.`;
+    if (/^(?:repite|repitelo|repite eso|que dijiste|como dijiste|otra vez|no te (?:oi|escuche|entendi))$/.test(t)) return App.lastSaid || 'Todavía no he dicho nada.';
+    if (/^(?:que (?:puedes|sabes) hacer|ayuda|que comandos (?:tienes|hay)|en que me ayudas)$/.test(t)) return 'Puedo decirte cómo está el auto y leer sus códigos, cuánto gastas, poner recordatorios, llevar tus listas, preparar rutas, cambiar el tema y aprender órdenes tuyas. ' + (S.aiKey ? 'Y conversar de lo que quieras.' : 'Con la clave de Google en Ajustes también converso de lo que quieras.');
+    const m = t.match(new RegExp('^(?:cuanto es |calcula )?(' + NW + ') (mas|menos|por|entre|dividido entre|dividido por) (' + NW + ')$')); if (m) { const a = numEs(m[1]), b = numEs(m[3]), r = m[2] === 'mas' ? a + b : m[2] === 'menos' ? a - b : m[2] === 'por' ? a * b : b ? a / b : null; return r == null ? 'No se puede dividir entre cero.' : `Son ${sayNum(r, Number.isInteger(r) ? 0 : 2)}.`; }
+    return null;
+  },
+  async local(q) {
+    const c = this.chat(q); if (c) return c; const p = this.parse(q); if (!p) return null;
+    if (p.ts) { Remind.add(p.add, { ts: p.ts, timer: !p.add }); return `Anotado. Te aviso ${Remind.when({ ts: p.ts })}${p.add ? ': ' + p.add : ''}.`; }
+    return (await this.run(p[0], p[1])).say;
+  },
+};
+const sayMin = m => m < 1 ? Math.round(m * 60) + ' segundos' : m === 1 ? 'un minuto' : m < 60 ? sayNum(m, 0) + ' minutos' : m === 60 ? 'una hora' : m % 60 === 0 ? m / 60 + ' horas' : Math.floor(m / 60) === 1 ? `una hora y ${Math.round(m % 60)} minutos` : `${Math.floor(m / 60)} horas y ${Math.round(m % 60)} minutos`;
+const BYE_RE = /^(?:(?:muchas |ok |listo )?gracias(?: josi)?|chau|chao|adios|nada(?: mas)?|eso es todo|eso nomas|dejalo|olvidalo|ya esta|hasta luego)$/;
+setInterval(() => Remind.tick(), 3000);
 const Talk = {
-  busy: false, rec: null, wakeActive: false, wakeErrors: 0, _pending: null, _rt: null,
+  busy: false, rec: null, wakeActive: false, wakeErrors: 0, _pending: null, _rt: null, micOk: false,
   beep() {
     if (performance.now() - (this._bp || 0) < 1800) return; this._bp = performance.now();
     try {
@@ -3875,7 +4231,14 @@ const Talk = {
   },
   async answer(q, depth = 0) {
     logLine('i', 'Tú: ' + q); if (!/^\[aviso/i.test(q)) App.lastUser = performance.now();
+    const own = !/^\[aviso/i.test(q);
+    if (own && depth === 0 && !this._cmd) Asks.add(q);
     { const qc = quickCmd(q); if (qc) { await speakAwait(qc); return; } }
+    // órdenes que tú le enseñaste
+    { const c = own && !this._cmd ? Cmds.match(q) : null;
+      if (c) { this._cmd = true; try { for (const o of c.o.split(/\s+y (?:luego|despu[eé]s|tambi[eé]n)\s+/i)) { const di = o.match(/^di(?: que)?\s+(.+)$/i); if (di) await speakAwait(di[1]); else await this.answer(o, 99); } } finally { this._cmd = false; } return; } }
+    // órdenes claras: se resuelven aquí, al instante y sin internet
+    if (own && !Interview.on) { const lo = await Skills.local(q); if (lo) { AI_HIST.push({ role: 'user', parts: [{ text: q }] }, { role: 'model', parts: [{ text: lo }] }); await speakAwait(lo); return this.follow(depth, lo); } }
     if (!/^\[aviso/i.test(q) && !Interview.on && Interview.match(q)) { await Interview.run(); return; }
     // Con clave e internet, todo pasa por la IA para conversar de forma natural.
     if (S.aiKey) {
@@ -3885,7 +4248,8 @@ const Talk = {
         if (r.action) runAction(r.action);
         if (r.mem) Memory.add(r.mem, People.who()); if (r.forget) Memory.forget(r.forget); applyExtras(r);
         let say = r.say;
-        if ((r.buscar || NEEDS_WEB.test(q)) && S.search !== false && !r.action) {
+        for (const h of (r.tools || []).slice(0, 4)) { const x = await Skills.run(h.nombre, h); if (!x) continue; if (!x.ok) say = x.say; else if (x.q) say = (say ? say.replace(/\s*$/, ' ') : '') + x.say; r.did = true; }
+        if ((r.buscar || NEEDS_WEB.test(q)) && S.search !== false && !r.action && !r.did) {
           const filler = Josi.on ? speakAwait(r.buscar && r.say ? r.say : 'Déjame ver eso.') : Promise.resolve();
           App.thinking = true; App.dirty = true;
           const web = await askWeb(q); App.thinking = false; App.dirty = true; await filler;
@@ -3894,31 +4258,48 @@ const Talk = {
         }
         if (say && (Josi.on || r.action === 'silencio')) await speakAwait(say);
         // conversación continua: te sigue escuchando unos segundos sin repetir «Josi»
-        if (S.chat !== false && depth < 6 && !r.end && r.action !== 'silencio' && Josi.on && Usage.rpm() < 10) {
-          this.beep && 0; const nx = await listen(r.say.length > 200 ? 9000 : 6500, true, true);
-          if (nx) return this.answer(nx, depth + 1);
-        }
+        if (!r.end && r.action !== 'silencio') return this.follow(depth, say);
         return;
       }
     }
     // Sin internet o sin clave: respuestas básicas locales
-    const local = localAnswer(q); if (local) { await speakAwait(local); return; }
+    { const m = own && String(q).match(/^(?:recuerda|acu[eé]rdate|memoriza|aprende|anota) (?:de )?que (.{4,})$/i); if (m && Memory.add(m[1], People.who())) { await speakAwait('Anotado, no lo olvido.'); return this.follow(depth, ''); } }
+    const local = localAnswer(q); if (local) { await speakAwait(local); return this.follow(depth, local); }
     if (S.aiKey) { micNote('IA: ' + (App.aiErr ? (App.aiErr.status || 'sin respuesta') + ' ' + App.aiErr.detail : 'sin respuesta'), 7000); await speakAwait(aiErrSpeech()); return; }
     await speakAwait( 'Eso todavía no lo sé. Pon la clave de Google AI Studio en Ajustes y conversamos de lo que quieras. Mientras tanto, pregúntame por la meta, el gasto o el motor.');
+  },
+  // sigue escuchando unos segundos para que no tengas que repetir «Josi»; termina si te despides
+  async follow(depth, said) {
+    if (S.chat === false || depth >= 12 || !Josi.on || this._typed || this._cmd || Interview.on || Usage.rpm() >= 10) return;
+    const nx = await listen(String(said || '').length > 200 ? 9000 : 6500, true, true); if (!nx) return;
+    const f = flat(nx).replace(/[.,!¡¿?]/g, '').trim(); if (BYE_RE.test(f) || (/^(?:no|ya|listo|ok)$/.test(f) && !/\?/.test(said || ''))) { await speakAwait(pick(['Dale, aquí estoy.', 'Listo, me avisas.', 'De nada.'])); return; }
+    return this.answer(nx, depth + 1);
+  },
+  // sugerencias tocadas en pantalla: responde sin abrir el micrófono
+  async ask(q) { if (this.busy) return; this.busy = true; this._typed = true; Voice.stop(); this.stopWake(); App.heroQ = q; try { await this.answer(q); } finally { this._typed = false; this.busy = false; this.resumeWake(); } },
+  // permiso de micrófono ya concedido: Josi puede quedar atenta aunque no estés conectado al auto
+  async initMic() {
+    if (NATIVE) { this.micOk = !!S.micOk; if (this.micOk) this.resumeWake(); return; }
+    try { const p = await navigator.permissions.query({ name: 'microphone' }); const f = () => { this.micOk = p.state === 'granted'; if (this.micOk) this.resumeWake(); }; p.onchange = f; f(); } catch (e) {}
   },
   // botón 🎙: el micrófono se abre al instante (dentro del toque), con un tono corto
   async button() {
     if (this.busy) return; this.busy = true; Voice.stop(); this.beep();
-    try { const q = await listen(7000, true); if (q) { micNote('Escuché: «' + q + '»', 4000); await this.answer(q); } }
+    try { const q = await listen(7000, true); if (q) { this.micOk = true; if (!S.micOk) { S.micOk = true; saveSettings(); } micNote('Escuché: «' + q + '»', 4000); await this.answer(q); } }
     finally { this.busy = false; this.resumeWake(); }
   },
-  async wakeHeard(rest, before, low) {
+  async wakeHeard(rest, before, low, hi) {
     if (this.busy) return; this.busy = true; Lat.mark('texto', { txt: rest || '', why: 'llamada' });
     try {
       rest = (rest || '').trim();
       const nw = t => t.split(/\s+/).filter(Boolean).length;
       // «Josi, ¿estás?», «hola», «¿me escuchas?»: solo comprueban que estés ahí; no son una pregunta sobre la charla
       const presence = PRESENCE_RE.test(rest);
+      // «Hola Josi», «Buenos días»: saluda, cuenta lo útil del día y queda escuchando
+      if ((hi && (presence || nw(rest) < 2)) || (presence && /^(hola|buen)/i.test(rest))) {
+        micNote('Escuché tu saludo', 2500); await speakAwait(Brief.hi(hi || rest)); this.beep();
+        const q = await listen(7000, true, true); if (q) await this.answer(q); return;
+      }
       if (presence) rest = '';
       // varias voces a la vez: lo que se entendió es dudoso; mejor pedir que lo repitan que adivinar
       if (low && !presence && nw(rest) >= 3) {
@@ -3943,7 +4324,7 @@ const Talk = {
       if (q) await this.answer(q);
     } finally { this.busy = false; Table.clear(); this.resumeWake(); }
   },
-  wakeWanted() { return S.wake && SRC && App.connected && featureAllowed('microphone') && Josi.on && !Live.on; },
+  wakeWanted() { return S.wake && SRC && (App.connected || (S.wakeIdle !== false && this.micOk && document.visibilityState === 'visible')) && featureAllowed('microphone') && Josi.on && !Live.on; },
   resumeWake() { clearTimeout(this._rt); this._rt = setTimeout(() => this.startWake(), 700); },
   startWake() {
     if (this.rec || this.busy || Voice.speaking || SR_ACTIVE || App.prompt || !this.wakeWanted()) return;
@@ -3956,20 +4337,20 @@ const Talk = {
       clearTimeout(this._gapT); clearTimeout(this._capT); let q = (this._pending || '').trim(); const bef = this._before; Diag.add('envía', '«' + q + '»' + (bef ? ' · antes: «' + bef.slice(-50) + '»' : '')); this._pending = null; this.stopWake();
       const long = q.split(/\s+/).filter(Boolean).length >= 8 || /(,|\b(y|pero|que|porque|o|entonces|como|si|cuando|para|con|de|a|el|la|un|una|es que)\s*)$/i.test(q);
       if (long && !this.busy) { this.busy = true; try { const more = await listen(1800, true, true, { max: LISTEN_MAX[listenMode()] }); if (more) q = (q + ' ' + more).trim(); } finally { this.busy = false; } }
-      this.wakeHeard(q, bef, this._low);
+      this.wakeHeard(q, bef, this._low, this._hi);
     };
     r.onresult = e => {
       if (Voice.speaking) { Diag.add('ignora', 'oyó mientras Josi hablaba'); return; } Table.touch(); if (!this._lt0) this._lt0 = performance.now();
-      const parts = []; for (let i = 0; i < e.results.length; i++) parts.push(e.results[i][0].transcript);
+      const parts = []; for (let i = 0; i < e.results.length; i++) parts.push(e.results[i][0].transcript.normalize('NFC')); this.wakeErrors = 0;
       { const L = e.results[e.results.length - 1]; Diag.add(L.isFinal ? 'oye' : 'oye~', '«' + parts[parts.length - 1].trim() + '»' + (L.isFinal ? ' (final, ' + Math.round((L[0].confidence || 0) * 100) + '%)' : '')); }
       App.wakeSeen = { t: parts.join(' ').trim(), ts: Date.now() }; App.dirty = true;
-      let wi = -1, m = null; for (let i = 0; i < parts.length; i++) { m = parts[i].match(wakeRe()); if (m) { wi = i; break; } }
+      let wi = -1, m = null; for (let i = 0; i < parts.length; i++) { m = WakeWord.find(parts[i], e.results[i].isFinal); if (m) { wi = i; break; } }
       // charla de fondo: se guarda en memoria lo que se dijo antes de que te llamen
-      for (let i = this._pushed; i < e.results.length; i++) { if (!e.results[i].isFinal) break; if (Overlap.low(e.results[i])) { if (wi < 0 || i < wi) Overlap.note(); } else if (wi < 0 || i < wi) Table.add(parts[i]); this._pushed = i + 1; }
+      if (App.connected) for (let i = this._pushed; i < e.results.length; i++) { if (!e.results[i].isFinal) break; if (Overlap.low(e.results[i])) { if (wi < 0 || i < wi) Overlap.note(); } else if (wi < 0 || i < wi) Table.add(parts[i]); this._pushed = i + 1; }
       if (wi < 0) return;
       if (!this._ltJ) { this._ltJ = true; Lat.begin('llamada', this._lt0); Lat.mark('josi'); Diag.add('«Josi»', 'palabra detectada'); if (!this.busy && !Voice.speaking) this.beep(); }   // aviso inmediato: «te oí», sin esperar a que termines de hablar
       const rest = (parts[wi].slice(m.index + m[0].length) + ' ' + parts.slice(wi + 1).join(' ')).replace(/^[\s,.!¿?]+/, '').replace(/\s+/g, ' ').trim();
-      this._before = parts[wi].slice(0, m.index).replace(/[\s,.!¿?]+$/, '').trim(); this._pending = rest; this._low = Overlap.low(e.results[wi]);
+      this._before = parts[wi].slice(0, m.index).replace(/[\s,.!¿?]+$/, '').trim(); this._pending = rest; this._hi = m.hi; this._low = Overlap.low(e.results[wi]);
       clearTimeout(this._gapT);
       if (e.results[e.results.length - 1].isFinal) { go(); return; }
       this._gapT = setTimeout(go, PRESENCE_RE.test(rest) ? 650 : rest.split(/\s+/).filter(Boolean).length < 2 ? 1200 : 1700); // por si el final tarda en llegar
@@ -3984,7 +4365,7 @@ const Talk = {
     r.onend = () => {
       Diag.add('escucha', 'termina'); this.rec = null; this.wakeActive = false; App.dirty = true;
       const pend = this._pending; this._pending = null;
-      if (pend != null && !this.busy) { this.wakeHeard(pend, this._before); return; }
+      if (pend != null && !this.busy) { this.wakeHeard(pend, this._before, false, this._hi); return; }
       if (!this.busy && this.wakeWanted()) this._rt = setTimeout(() => this.startWake(), this.wakeErrors > 3 ? 5000 : 250);
     };
     try { r.start(); this.rec = r; this.wakeActive = true; App.dirty = true; Diag.add('escucha', r.continuous ? 'inicia (continuo)' : 'inicia (por frases)'); } catch (e) { this.rec = null; Diag.add('error', 'no pudo iniciar: ' + e.message); }
@@ -4768,7 +5149,7 @@ function gaugeSVG(mode) {
     ticks += `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="#5d6e7f" stroke-width="1.5" stroke-linecap="round"/><text x="${xl.toFixed(1)}" y="${(yl + 4).toFixed(1)}" fill="#8497a9" font-size="13.5" font-weight="500" text-anchor="middle">${lab}</text>`;
   }
   return `<svg id="gauge" viewBox="0 0 300 236" role="img" aria-label="${mode === 'speed' ? 'Velocidad' : 'Consumo instantáneo'}">
-    <path d="${arcPath(0, 1, 118)}" stroke="#1a232d" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="${arcPath(0, 1, 118)}" stroke="rgba(255,255,255,.08)" stroke-width="13" fill="none" stroke-linecap="round"/>
     <path id="gArc" d="${arcPath(0, 0.002, 118)}" stroke="${C.accent}" stroke-width="13" fill="none" stroke-linecap="round"/>
     ${mode === 'speed' ? '' : goalTick()}
     <circle id="gAvgMk" r="7" cx="-50" cy="-50" fill="#141a22" stroke="#eef3f8" stroke-width="3"/>
@@ -4852,14 +5233,32 @@ const stat = (id, t) => `<div class="stat"><span class="lbl">${t}</span><div cla
 
 /* ---------- Vista: En vivo ---------- */
 function viewHero() {
-  const last = App.trips.find(t => !t.sim) || App.trips[0];
-  return `<div class="hero"><div class="car-wrap"><img id="heroCar" src="${CAR_IMG}" alt="Tu Ford Fusion"></div>
-    <div><h1>Hola, soy <span>Josi</span>.</h1>
-      <p>Conecta el adaptador y vamos a gastar menos gasolina juntos. Tu meta: <b class="num" style="color:var(--good)">${Units.fmtEcon(goalKmpl())} ${Units.econLabel()}</b>.</p>
-      ${last ? `<div class="meta"><div><span class="lbl">Último viaje</span><b class="num">${Units.fmtEcon(last.kmpl)} <small class="muted" style="font-size:14px">${Units.econLabel()}</small></b></div><div><span class="lbl">Puntaje</span><b class="num">${last.score ?? '—'}</b></div><div><span class="lbl">Distancia</span><b class="num">${fmt(Units.dist(last.km), 1)} <small class="muted" style="font-size:14px">${Units.distLabel()}</small></b></div></div>` : ''}
-      <div class="hero-cta"><button class="btn primary" onclick="showConnect()">Conectar</button><button class="btn" onclick="startGpsOnly()">Solo GPS</button></div>
+  const last = App.trips.find(t => !t.sim), m = dayStats(startOf('month')), sm = (v, u) => `<b class="num">${v}${u ? `<small>${u}</small>` : ''}</b>`;
+  const dt = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+  return `<div class="hero">
+    <div class="hero-head"><span class="hero-date">${dt}</span><h1>${greetWord()}${S.userName ? `, <span>${esc(S.userName)}</span>` : ''}</h1></div>
+    <div class="hero-stage"><div class="car-wrap"><img id="heroCar" src="${CAR_IMG}" alt="Tu auto"></div></div>
+    <div class="hero-side">
+      <div class="hero-voice josi-card" id="josiStage" role="button" tabindex="0" aria-label="Hablar con Josi"><canvas id="orb" data-bar="1" aria-hidden="true"></canvas>
+        <div class="hv-t"><small id="josiState"><i></i></small><b id="heroSay" aria-live="polite"></b></div><span class="hv-mic"><svg viewBox="0 0 24 24">${ICO.mic}</svg></span></div>
+      <div class="hero-asks">${Asks.top(6).map(t => `<button data-ask="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="hero-cta"><button class="btn primary" onclick="showConnect()">${ico('bolt')}Conectar</button><button class="btn" onclick="startGpsOnly()">${ico('pin')}Solo GPS</button></div>
+      <div class="hero-stats"><div><span class="lbl">Meta</span>${sm(Units.fmtEcon(goalKmpl()), Units.econLabel())}</div>
+        <div><span class="lbl">Este mes</span>${m.km > 0 ? (m.cost ? sm(Units.money(m.cost), '') : sm(fmt(Units.dist(m.km), 0), Units.distLabel())) : sm('—', '')}</div>
+        <div><span class="lbl">Último viaje</span>${!last ? sm('—', '') : last.kmpl ? sm(Units.fmtEcon(last.kmpl), Units.econLabel()) : sm(fmt(Units.dist(last.km), 1), Units.distLabel())}</div></div>
     </div></div>`;
 }
+// lo que Josi oye y dice, en la tarjeta de voz del inicio (sin conexión no hay barra de mensajes)
+const HeroVoice = {
+  tick() {
+    const e = document.getElementById('heroSay'); if (!e) return; const n = performance.now(), js = App.josiSays;
+    const act = App.listening || App.thinking || Voice.speaking, t = App.listening ? (App.heardLive ? '«' + App.heardLive + '»' : 'Te escucho…') : App.thinking ? 'Pensando…' : js && (n < js.until || Voice.speaking) ? js.text : App.micMsg && n < App.micMsg.until ? App.micMsg.text : Talk.wakeActive ? `Di «Hola ${botName()}» o «${greetWord()}»` : 'Tócame y háblame';
+    if (e.textContent !== t) e.textContent = t; const c = e.closest('.hero-voice'); if (c) c.classList.toggle('act', !!act);
+  }
+};
+setInterval(() => HeroVoice.tick(), 250);
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ask]'); if (b) Talk.ask(b.dataset.ask); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'josiStage') e.target.click(); });
 function viewLive() {
   const sim = App.transport?.kind === 'sim';
   if (!App.connected) return viewHero();
@@ -5079,7 +5478,7 @@ function renderLiveValues() {
     else if (App.wakeSeen && Date.now() - App.wakeSeen.ts < 4500 && App.wakeSeen.t && S.showHeard !== false) c = { tone: 'info', icon: '👂', text: 'Oí: «' + App.wakeSeen.t.slice(-90) + '»' };
     else if (Voice.speaking && Talk.wakeWanted()) c = { tone: 'info', icon: 'J', text: 'Josi está hablando: espera a que termine para hablarle.' };
     else if (App.thinking) c = { tone: 'info', icon: 'J', text: 'Josi está pensando…' };
-    else if (App.josiSays && nowT < App.josiSays.until) c = { tone: 'info', icon: 'J', text: 'Josi: ' + App.josiSays.text };
+    else if (App.josiSays && nowT < App.josiSays.until && !document.querySelector('.josi-sub.on')) c = { tone: 'info', icon: 'J', text: 'Josi: ' + App.josiSays.text };
     else if (App.needTap) c = { tone: 'info', icon: 'J', text: 'Toca la pantalla para escuchar a Josi.' };
 
     coach.className = 'coach tone-' + c.tone; coach.querySelector('.ci').textContent = c.icon; set('coachTxt', c.text);
@@ -5112,7 +5511,7 @@ function renderLiveValues() {
   setNum('tRpm', V.rpm == null ? null : Math.round(V.rpm / 50) * 50); meter('tRpm', V.rpm == null ? 0 : V.rpm / 6500, V.rpm > 4500 ? 'crit' : V.rpm > 3000 ? 'warn' : 'good');
   const g = estGear(V.speed, V.rpm); set('tGear', g ? g + 'ª' : (V.speed != null && V.speed < 1 ? 'P/N' : '—'));
   { const pp = document.querySelectorAll('.pips b'); pp.forEach((x, i) => x.classList.toggle('on', g === i + 1)); }
-  setNum('tCool', V.coolant == null ? null : V.coolant); meter('tCool', V.coolant == null ? 0 : V.coolant / 120, V.coolant == null ? 'info' : V.coolant < 60 ? 'info' : V.coolant > 105 ? 'crit' : V.coolant > 98 ? 'warn' : 'good'); set('tCoolU', V.coolant != null && V.coolant < 60 ? '°C · frío' : '°C'); set('tBoost', d?.boost == null ? '—' : d.boost > 0.05 ? '+' + fmt(d.boost, 1) : 'Reposo'); meter('tBoost', d?.boost == null ? 0 : d.boost / 1.4, d?.boost > 1.1 ? 'warn' : 'info'); setNum('tFuel', V.fuel == null ? null : V.fuel); meter('tFuel', V.fuel == null ? 0 : V.fuel / 100, V.fuel == null ? 'info' : V.fuel < 15 ? 'crit' : V.fuel < 30 ? 'warn' : 'good');
+  setNum('tCool', V.coolant == null ? null : V.coolant); meter('tCool', V.coolant == null ? 0 : V.coolant / 120, V.coolant == null ? 'info' : V.coolant < 60 ? 'info' : V.coolant > 105 ? 'crit' : V.coolant > 98 ? 'warn' : 'good'); set('tCoolU', V.coolant != null && V.coolant < 60 && innerWidth > 640 ? '°C · frío' : '°C'); set('tBoost', d?.boost == null ? '—' : d.boost > 0.05 ? '+' + fmt(d.boost, 1) : 'Reposo'); meter('tBoost', d?.boost == null ? 0 : d.boost / 1.4, d?.boost > 1.1 ? 'warn' : 'info'); setNum('tFuel', V.fuel == null ? null : V.fuel); meter('tFuel', V.fuel == null ? 0 : V.fuel / 100, V.fuel == null ? 'info' : V.fuel < 15 ? 'crit' : V.fuel < 30 ? 'warn' : 'good');
   // esfuerzo y suavidad
   const load = V.load ?? 0, lt = load >= 80 ? 'crit' : load >= 60 ? 'warn' : 'good';
   $('#loadFill').style.width = load + '%'; $('#loadFill').style.background = getComputedStyle(document.documentElement).getPropertyValue('--' + lt).trim(); $('#loadMk').style.left = load + '%';
@@ -5146,17 +5545,17 @@ function showConnect() {
   openModal(`<h2>${App.connected ? 'Conexión' : 'Conectar'}</h2>
     ${App.connected ? `<p>Conectado a <b>${esc(App.transport.label)}</b>. ${App.elm?.version ? esc(App.elm.version) : ''}</p><div class="actions" style="justify-content:flex-start;margin:0 0 14px"><button class="btn danger" id="cDisc">Desconectar</button></div>` : ''}
     <div class="conn-opts">
-      <div class="opt"><h3>Solo GPS</h3><p class="grow">Sin adaptador: graba tu recorrido con el GPS del celular (en un bus, un taxi o a pie). Verás mapa, velocidad, paradas y suavidad. No mide gasolina.</p>
+      <div class="opt"><h3>${ico('pin')}Solo GPS</h3><p class="grow">Sin adaptador: graba tu recorrido con el GPS del celular (en un bus, un taxi o a pie). Verás mapa, velocidad, paradas y suavidad. No mide gasolina.</p>
         <div class="note">Mantén la pantalla encendida: si se bloquea, Chrome pausa el registro.</div>
         <button class="btn primary" data-c="gps">Iniciar Solo GPS</button></div>
-      <div class="opt"><h3>Simulación</h3><p class="grow">Datos realistas de un Fusion 2018 2.0 EcoBoost. Para probar todo sin el auto.</p>
+      <div class="opt"><h3>${ico('flask')}Simulación</h3><p class="grow">Datos realistas de un Fusion 2018 2.0 EcoBoost. Para probar todo sin el auto.</p>
         <label class="field">Escenario<select id="cScen">${sc}</select></label>
         <button class="btn primary" data-c="sim">Iniciar simulación</button></div>
-      <div class="opt"><h3>Cable USB (OTG)</h3><p class="grow">Tu ELM327 USB con un adaptador OTG a la tablet. Chips CH340, FTDI, CP210x y PL2303.</p>
+      <div class="opt"><h3>${ico('bolt')}Cable USB (OTG)</h3><p class="grow">Tu ELM327 USB con un adaptador OTG a la tablet. Chips CH340, FTDI, CP210x y PL2303.</p>
         <label class="field">Velocidad del puerto<select id="cBaud">${['auto', 38400, 115200, 9600, 57600, 230400, 500000].map(b => `<option value="${b}" ${String(S.baud) === String(b) ? 'selected' : ''}>${b === 'auto' ? 'Automática' : b + ' baudios'}</option>`).join('')}</select></label>
         ${usbNote ? `<div class="note">${usbNote}</div>` : ''}
         <button class="btn primary" data-c="usb" ${usbOk ? '' : 'disabled'}>Conectar por USB</button></div>
-      <div class="opt"><h3>Bluetooth BLE</h3><p class="grow">Solo adaptadores BLE (Bluetooth 4.0), p. ej. Vgate iCar Pro BLE. Los ELM327 Bluetooth «clásicos» no funcionan en Chrome.</p>
+      <div class="opt"><h3>${ico('signal')}Bluetooth BLE</h3><p class="grow">Solo adaptadores BLE (Bluetooth 4.0), p. ej. Vgate iCar Pro BLE. Los ELM327 Bluetooth «clásicos» no funcionan en Chrome.</p>
         ${bleNote ? `<div class="note">${bleNote}</div>` : ''}
         <button class="btn primary" data-c="ble" ${bleOk ? '' : 'disabled'}>Buscar adaptador</button></div>
     </div>
@@ -5232,7 +5631,7 @@ const tipCard = x => `<div class="tipc"><span class="ci" style="background:${TON
 /* ---------- Vista: Viajes ---------- */
 function viewTrips() {
   const T = App.trips;
-  if (!T.length) return `<div class="empty"><h2>Aún no hay viajes</h2><p>Conecta el adaptador (o usa Solo GPS en un bus o taxi) y empieza a moverte.<br>Al terminar verás tu puntaje, cuánto gastaste y consejos.</p><button class="btn primary" onclick="showConnect()">Conectar</button></div>`;
+  if (!T.length) return `<div class="empty"><div class="e-i">${ico('route')}</div><h2>Aún no hay viajes</h2><p>Conecta el adaptador (o usa Solo GPS en un bus o taxi) y empieza a moverte.<br>Al terminar verás tu puntaje, cuánto gastaste y consejos.</p><button class="btn primary" onclick="showConnect()">Conectar</button></div>`;
   if (!T.find(t => t.id === App.selTrip)) App.selTrip = T[0].id;
   return `<div class="split">
     <aside class="card list-pane">
@@ -5241,7 +5640,7 @@ function viewTrips() {
       <div>${T.map(t => {
         const sb = scoreBand(t.score);
         return `<button class="item ${t.id === App.selTrip ? 'on' : ''}" data-trip="${t.id}">
-          <div class="r1"><span>${esc(t.route || 'Sin ruta')}</span><span class="sc" style="color:var(--${sb.tone === 'info' ? 'muted' : sb.tone})">${t.score ?? '—'}</span></div>
+          <div class="r1"><span>${esc(t.route || 'Sin ruta')}</span><span class="sc" style="--p:${t.score ?? 0};color:var(--${sb.tone === 'info' ? 'muted' : sb.tone === 'good' ? 'good2' : sb.tone})">${t.score ?? '—'}</span></div>
           <div class="r2"><span>${fmtDate(t.start)} ${t.sim ? '<span class="badge">sim</span>' : ''}${t.mode === 'gps' ? '<span class="badge">GPS</span>' : ''}</span><span class="num">${t.mode === 'gps' ? fmtDur(t.durS) : Units.fmtEcon(t.kmpl) + ' ' + Units.econLabel()} · ${fmt(Units.dist(t.km), 1)} ${Units.distLabel()}</span></div></button>`;
       }).join('')}</div>
     </aside>
@@ -5504,6 +5903,7 @@ function viewDiag() {
   const sensorRows = Object.keys(PID).map(Number).filter(p => PID[p].k && PID[p].k !== 'status' && (!e || e.supported.has(p)))
     .map(p => `<tr><td>${PID[p].n}</td><td class="n" id="sv_${PID[p].k}">—</td><td>${PID[p].u || ''}</td></tr>`).join('');
   return `<div class="grid2">
+    <section class="card health"><div class="card-h">${ico('speed')}Estado del auto <small>según sus sensores, orientativo</small></div><div class="health-g" id="carHealth"></div></section>
     <section class="card"><div class="card-h">Conexión</div>
       ${App.connected ? `<table class="t"><tbody>
         <tr><td>Tipo</td><td>${esc(App.transport.label)}</td></tr>
@@ -5536,6 +5936,7 @@ function appendConsole(c, [kind, time, text]) {
   c.appendChild(d); while (c.childNodes.length > 400) c.removeChild(c.firstChild); c.scrollTop = c.scrollHeight;
 }
 function renderDiagLive() {
+  { const h = $('#carHealth'), st = carStatus(), t = st.length ? st.map(x => `<div class="hx ${x.tone}"><i>${ico(x.k)}</i><div><span>${x.label}</span><b>${x.val}</b></div></div>`).join('') : '<p class="muted" style="grid-column:1/-1;margin:0">Conéctate al auto y aquí verás temperatura, batería, tanque y check engine de un vistazo.</p>'; if (h && h._t !== t) { h._t = t; h.innerHTML = t; } }
   for (const k in App.vals) { const e = document.getElementById('sv_' + k); if (e) { const def = PID[PID_BY_KEY[k]]; e.textContent = fmt(App.vals[k], def?.d ?? 1); } }
   const r = $('#dRate'); if (r) r.textContent = fmt(App.rate, 1);
   const g = $('#dGps'); if (g) g.textContent = App.transport?.kind === 'sim' ? 'Simulado' : App.gps && Date.now() - App.gps.ts < 10000 ? `OK · ±${fmt(App.gps.acc)} m` : (App.gpsNote || 'Buscando…');
@@ -5593,7 +5994,9 @@ const Cloud = {
   save() { store.set(CLOUDKEY, this.st); },
   cols() {
     return [
-      { id: 'memory', get: () => Memory.list, set: v => { Memory.list = v; Memory.save(); }, key: m => normName(m.t), ts: m => m.ts || 0, max: 40 },
+      { id: 'memory', get: () => Memory.list, set: v => { Memory.list = v; Memory.save(); }, key: m => normName(m.t), ts: m => m.ts || 0, max: 200 },
+      { id: 'notes', get: () => Notes.list, set: v => { Notes.list = v; Notes.save(); }, key: x => x.id, ts: x => x.ts || 0, max: 200 },
+      { id: 'cmds', get: () => Cmds.list, set: v => { Cmds.list = v; Cmds.save(); }, key: x => Cmds.cl(x.f), ts: x => x.ts || 0, max: 40 },
       { id: 'people', get: () => People.list, set: v => { People.list = v; People.save(); }, key: p => normName(p.name), ts: p => p.ts || 0, max: 12 },
       { id: 'spots', get: () => Spots.list, set: v => { Spots.list = v; Spots.save(); }, key: x => x.id, ts: x => x.added || 0, max: 400 },
       { id: 'places', get: () => Places.list.filter(p => !p.sim), set: v => { Places.list = [...Places.list.filter(p => p.sim), ...v]; Places.save(); }, key: p => p.id, ts: p => p.last || 0, max: 200 },
@@ -5729,6 +6132,8 @@ function viewSettings() {
     <div class="f"><span>Permitir borrar códigos de falla <span class="d">Desactivado por defecto. Envía una orden de borrado al auto; úsalo solo estacionado</span></span><input type="checkbox" id="sClrDtc" ${S.allowClearDtc ? 'checked' : ''}></div>
     <div class="f"><span>Iniciar y terminar viajes automáticamente <span class="d">Empieza al moverte; termina tras 1 min con el motor apagado</span></span><input type="checkbox" id="sAuto" ${S.autoTrip ? 'checked' : ''}></div>
     <div class="f"><span>Versión de la app <span class="d">Si no coincide con la última, recarga la página</span></span><b>${APP_VER}</b></div>
+  </section>
+  <section class="card form"><div class="card-h">Apariencia</div>
     <div class="f"><span>Sonidos suaves al tocar <span class="d">Un «tic» discreto en botones y pestañas</span></span><input type="checkbox" id="sSnd" ${S.sounds ? 'checked' : ''}></div>
     <div class="f"><span>Pantalla de inicio <span class="d">Muestra tu logo un instante al abrir la app y luego aparece el tablero</span></span><input type="checkbox" id="sSplash" ${S.splash !== false ? 'checked' : ''}></div>
     <div class="f"><span>Tu logo o imagen de inicio <span class="d">Elige una imagen de tu aparato (por ejemplo, el emblema de tu auto). Se guarda solo aquí y no se sincroniza</span></span><div class="brandrow"><div class="prev" id="brandPrev" style="${Brand.load().splash ? 'background-image:url(' + Brand.load().splash + ')' : ''}"></div><button class="btn small" id="brandPick">Elegir imagen</button><button class="btn small" id="brandDel" ${Brand.load().splash ? '' : 'disabled'}>Quitar</button><input type="file" id="brandFile" accept="image/*" hidden></div></div>
@@ -5781,7 +6186,10 @@ function viewSettings() {
     <p class="muted" style="margin-top:0">Sin clave, Josi responde lo básico: meta, gasto de hoy o del mes, motor, turbo, tanque y marcar baches. Con la clave gratuita de Google AI Studio entiende cualquier pregunta.</p>
     <div class="f"><span>Clave de Google AI Studio <span class="d">Se guarda solo en esta tablet</span></span><input type="password" id="sAiKey" autocomplete="off" value="${esc(S.aiKey || '')}" placeholder="pega tu clave"></div>
     <div class="f"><span>Modelo <span class="d">Déjalo así salvo que cambie</span></span><input type="text" id="sAiModel" value="${esc(S.aiModel || 'gemini-flash-lite-latest')}"></div>
-    <div class="f"><span>Responder al decir «Josi» <span class="d">El micrófono escucha mientras estás conectado (necesita internet y gasta algo más de batería). Siempre puedes usar el botón 🎙.</span></span><input type="checkbox" id="sWakeOn" ${S.wake ? 'checked' : ''}></div>
+    <div class="f"><span>Despertar por voz <span class="d">Di «Hola Josi», «Oye Josi» o solo «Josi». En Chrome el audio lo reconoce Google por internet; en el APK se reconoce dentro del aparato</span></span><input type="checkbox" id="sWakeOn" ${S.wake ? 'checked' : ''}></div>
+    <div class="f"><span>Escuchar aunque no esté conectado al auto <span class="d">Mientras la app esté abierta en pantalla. Gasta algo más de batería. Se activa después de usar el micrófono la primera vez</span></span><input type="checkbox" id="sWakeIdle" ${S.wakeIdle !== false ? 'checked' : ''}></div>
+    <div class="f"><span>Responder a un saludo sin nombre <span class="d">«Buenos días», «Buenas tardes» o «Buenas noches» también la despiertan, si nadie más está conversando</span></span><input type="checkbox" id="sWakeGreet" ${S.wakeGreet !== false ? 'checked' : ''}></div>
+    <div class="f"><span>Tus propias frases para despertarla <span class="d">Separadas por comas. Ejemplo: oye copiloto, hey auto</span></span><input type="text" id="sWakePh" maxlength="120" value="${esc(S.wakePhrases || '')}" placeholder="oye copiloto"></div>
     <div class="actions" style="justify-content:flex-start"><button class="btn" id="sMicTest">Probar micrófono</button><button class="btn primary" id="sAiTest">Probar una pregunta</button></div>
   </section>
   <section class="card form"><div class="card-h">Voz en vivo · Gemini Live</div>
@@ -5802,9 +6210,21 @@ function viewSettings() {
     ${People.list.length ? People.list.map((p, i) => `<div class="f"><span>${esc(p.name)}${p.rel ? ' · ' + esc(p.rel) : ''}${p.nota ? ' · ' + esc(p.nota) : ''}</span><button class="btn" data-pdel="${i}">Quitar</button></div>`).join('') : '<p class="muted">Todavía no conoce a nadie más.</p>'}
     <div class="f"><input type="text" id="pNew" maxlength="18" placeholder="Nombre" style="flex:1"><input type="text" id="pRel" maxlength="30" placeholder="Quién es (esposa, hijo…)" style="flex:1"><button class="btn" id="pAdd">Agregar</button></div>
   </section>
+  <section class="card form"><div class="card-h">Lo que Josi aprendió a hacer</div>
+    <div class="f"><span>Aprender de las charlas <span class="d">Al terminar una conversación, saca gustos y rutinas que hayas contado y los guarda en su memoria. Necesita la clave de Google; no guarda salud, dinero ni conflictos</span></span><input type="checkbox" id="sLearn" ${S.learn !== false ? 'checked' : ''}></div>
+    <div class="card-h" style="margin-top:16px">Tus órdenes</div>
+    <p class="muted" style="margin-top:0">Dile: «cuando diga modo carretera, cambia al tema sport y luego muéstrame rutas».</p>
+    ${Cmds.list.map((c, i) => `<div class="f"><span>«${esc(c.f)}» <span class="d">${esc(c.o)}</span></span><button class="btn rm" data-cdel="${i}">Quitar</button></div>`).join('')}
+    <div class="f"><input type="text" id="cmF" maxlength="60" placeholder="Cuando diga…"><input type="text" id="cmO" maxlength="160" placeholder="Haz esto…"></div>
+    <div class="actions"><button class="btn" id="cmAdd">Enseñar</button></div>
+    <div class="card-h" style="margin-top:16px">Recordatorios</div>
+    ${Remind.pending().map(x => `<div class="f"><span>${esc(x.t || 'Temporizador')} <span class="d">${esc(Remind.when(x))}</span></span><button class="btn rm" data-rdel="${x.id}">Quitar</button></div>`).join('') || '<p class="muted" style="margin:0">«Recuérdame en veinte minutos…», «a las cinco…» o «cuando me suba al auto…». Suenan solo con la app abierta.</p>'}
+    <div class="card-h" style="margin-top:16px">Listas</div>
+    ${Notes.list.map(x => `<div class="f"><span>${esc(x.t)} <span class="d">${esc(x.l)} · ${Convo.when(x.ts)}</span></span><button class="btn rm" data-ndel="${x.id}">Quitar</button></div>`).join('') || '<p class="muted" style="margin:0">«Agrega leche a mi lista», «hoy hice cambio de aceite».</p>'}
+  </section>
   <section class="card form"><div class="card-h">Memoria de Josi</div>
     <p class="muted" style="margin-top:0">Lo que Josi recuerda de ti entre un día y otro. Dile «recuerda que…» u «olvida…». Se guarda solo en este aparato y no guarda claves ni datos de tarjetas.</p>
-    ${Memory.list.length ? Memory.list.map((m, i) => `<div class="f"><span>${esc(m.t)}</span><button class="btn" data-mdel="${i}">Quitar</button></div>`).join('') : '<p class="muted">Todavía no recuerdo nada tuyo.</p>'}
+    ${Memory.list.length ? Memory.list.map((m, i) => `<div class="f"><span>${m.p ? '<b>' + esc(m.p) + '</b>: ' : ''}${esc(m.t)}${m.auto ? '<span class="badge auto">lo aprendió solo</span>' : ''}</span><button class="btn" data-mdel="${i}">Quitar</button></div>`).join('') : '<p class="muted">Todavía no recuerdo nada tuyo.</p>'}
     <div class="f"><input type="text" id="memNew" maxlength="160" placeholder="Agregar algo a mano" style="flex:1"><button class="btn" id="memAdd">Agregar</button></div>
     ${Memory.list.length ? '<div class="actions" style="justify-content:flex-start"><button class="btn" id="memClear">Borrar toda la memoria</button></div>' : ''}
   </section>
@@ -5919,6 +6339,14 @@ function bindSettings() {
   $('#cvMd').onclick = () => { const txt = Convo.md(); try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/markdown' })); a.download = 'josi-memoria-' + new Date().toISOString().slice(0, 10) + '.md'; document.body.appendChild(a); a.click(); a.remove(); S.lastBackup = Date.now(); saveSettings(); toast('Archivo listo para Obsidian'); } catch (err) { navigator.clipboard?.writeText(txt).then(() => toast('Copiado: pégalo en una nota de Obsidian')).catch(() => toast('No se pudo exportar aquí')); } };
   $('#cvDel').onclick = async () => { if (await confirmBox('Borrar charlas', 'Se borrarán las charlas y notas de viajes guardadas en este aparato. Los datos de la memoria y las personas se mantienen.', 'Borrar', true)) { Convo.d.sessions = []; Convo.d.trips = []; Convo.save(); re(); } };
   $('#memAdd').onclick = () => { if (Memory.add($('#memNew').value)) { toast('Anotado'); re(); } else toast('No pude guardar eso'); };
+  $('#sWakeIdle').onchange = e => { S.wakeIdle = e.target.checked; saveSettings(); if (!Talk.wakeWanted()) Talk.stopWake(); else Talk.resumeWake(); };
+  $('#sWakeGreet').onchange = e => { S.wakeGreet = e.target.checked; saveSettings(); };
+  $('#sWakePh').onchange = e => { S.wakePhrases = e.target.value.trim(); saveSettings(); const p = WakeWord.phrases(); toast(p.length ? 'También despierta con: ' + p.join(', ') : 'Sin frases propias'); };
+  $('#sLearn').onchange = e => { S.learn = e.target.checked; saveSettings(); };
+  $('#cmAdd').onclick = () => { if (Cmds.add($('#cmF').value, $('#cmO').value)) { toast('Aprendido'); re(); } else toast('Escribe la frase y lo que debe hacer'); };
+  $$('[data-cdel]').forEach(b => b.onclick = () => { Cmds.list.splice(+b.dataset.cdel, 1); Cmds.save(); re(); });
+  $$('[data-rdel]').forEach(b => b.onclick = () => { Remind.list = Remind.list.filter(x => x.id !== b.dataset.rdel); Remind.save(); re(); });
+  $$('[data-ndel]').forEach(b => b.onclick = () => { Notes.list = Notes.list.filter(x => x.id !== b.dataset.ndel); Notes.save(); re(); });
   if ($('#memClear')) $('#memClear').onclick = () => { if (confirm('¿Borrar todo lo que Josi recuerda?')) { Memory.list = []; Memory.save(); re(); } };
   $('#sSearch').onchange = e => { S.search = e.target.checked; saveSettings(); };
   $('#sChat').onchange = e => { S.chat = e.target.checked; saveSettings(); };
@@ -5972,7 +6400,7 @@ function bindSettings() {
     if (!(real > 0) || !(est > 0.5)) { toast('Hace falta más manejo desde la marca para calibrar'); return; }
     S.calib = +clamp(S.calib * real / est, 0.7, 1.3).toFixed(3); S.tankMark = Date.now(); saveSettings(); toast('Nuevo factor: ' + fmt(S.calib, 3)); re();
   };
-  const backup = () => JSON.stringify({ app: 'EcoDrive', v: 2, exported: new Date().toISOString(), settings: Object.assign({}, S, { azKey: '', aiKey: '' }), trips: App.trips, places: Places.list, hazards: Hazards.list, memory: Memory.list, people: People.list, convo: Convo.d });
+  const backup = () => JSON.stringify({ app: 'EcoDrive', v: 2, exported: new Date().toISOString(), settings: Object.assign({}, S, { azKey: '', aiKey: '' }), trips: App.trips, places: Places.list, hazards: Hazards.list, memory: Memory.list, people: People.list, convo: Convo.d, notes: Notes.list, cmds: Cmds.list });
   $('#bCopy').onclick = async () => { const txt = backup(); try { await navigator.clipboard.writeText(txt); S.lastBackup = Date.now(); saveSettings(); toast('Respaldo copiado: pégalo en una nota o correo'); } catch (e) { const ta = $('#bTxt'); ta.classList.remove('hidden'); ta.value = txt; ta.select(); toast('Selecciona y copia el texto de abajo'); } };
   if ($('#bDown')) $('#bDown').onclick = () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backup()], { type: 'application/json' })); a.download = 'ecodrive-respaldo-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); S.lastBackup = Date.now(); saveSettings(); } catch (e) { toast('Descarga no disponible aquí: usa «Copiar respaldo»'); } };
   $('#bImp').onchange = async e => {
@@ -5982,6 +6410,8 @@ function bindSettings() {
       if (Array.isArray(j.memory)) for (const m of j.memory) if (m && m.t) Memory.add(m.t, m.p);
       if (j.convo) { const c = Convo.merge(j.convo); if (c) toast(c + ' charla(s) recuperada(s)'); }
       if (Array.isArray(j.people)) for (const p of j.people) if (p && p.name) People.add(p.name, p.rel, p.nota);
+      if (Array.isArray(j.notes)) for (const x of j.notes) if (x && x.t) Notes.add(x.t, x.l);
+      if (Array.isArray(j.cmds)) for (const x of j.cmds) if (x && x.f && x.o && !Cmds.list.some(c => Cmds.cl(c.f) === Cmds.cl(x.f))) Cmds.add(x.f, x.o);
       App.trips.sort((a, b) => b.start - a.start); saveTrips(); toast(`${n} viaje(s) importado(s)`); re();
     } catch (err) { errorBox('No se pudo importar', 'El archivo no es un respaldo válido de EcoDrive.'); }
   };
@@ -5992,7 +6422,7 @@ function bindSettings() {
 function setTab(tab) {
   const v = $('#view'), same = App.tab === tab, order = ['live', 'trips', 'routes', 'diag', 'settings'];
   v.style.setProperty('--dx', (Math.sign(order.indexOf(tab) - order.indexOf(App.tab)) || 1) * 34 + 'px');
-  App.tab = tab; $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  App.tab = tab; $('#setBtn').classList.toggle('on', tab === 'settings'); $$('#tabs button[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   Snd.moveInd(false); if (!same) Snd.play('tab');
   if (same || Fx.reduced()) { renderView(); v.scrollTop = 0; return; }
   clearTimeout(setTab._t); v.classList.remove('ghost-in'); v.classList.add('ghost-out');
@@ -6004,7 +6434,7 @@ const Fx = {
   reduced() { return S.anim === 'off' || window.matchMedia('(prefers-reduced-motion:reduce)').matches; },
   enter(root) {
     if (this.reduced() || !window.Motion) return;
-    const els = [...root.querySelectorAll('.hero h1, .hero p, .hero .meta, .hero-cta, .hero .car-wrap')]; if (!els.length) return;
+    const els = [...root.querySelectorAll('.hero-head, .hero .car-wrap, .hero-voice, .hero-asks, .hero-cta, .hero-stats')]; if (!els.length) return;
     els.forEach(e => { e.style.opacity = '0'; });
     els.forEach((e, i) => { try { Motion.animate(e, { opacity: [0, 1], transform: ['translateY(14px)', 'translateY(0px)'] }, { duration: 0.6, delay: i * 0.08, ease: [0.22, 0.8, 0.24, 1] }).finished.then(() => { e.style.opacity = ''; }).catch(() => { e.style.opacity = ''; }); } catch (err) { e.style.opacity = ''; } });
   },
@@ -6023,17 +6453,31 @@ const Fx = {
   },
   stop() { if (Fx._stop) { Fx._stop(); Fx._stop = null; } },
 };
+function pageHead() {
+  if (App.tab === 'live') return ''; const T = App.trips, km = T.reduce((a, t) => a + (t.km || 0), 0);
+  const sub = { trips: T.length ? `${T.length} ${T.length === 1 ? 'viaje' : 'viajes'} · ${fmt(Units.dist(km), 0)} ${Units.distLabel()}` : '', routes: `${Places.list.filter(p => !p.sim).length} lugares · ${Spots.list.length} sitios`, diag: App.connected ? esc(App.transport?.label || '') : 'Sin conexión', settings: 'Versión ' + APP_VER.split(' ')[0] }[App.tab];
+  return `<div class="pg-h"><h1>${NAV_NAMES[App.tab]}</h1><span>${sub}</span></div>`;
+}
+const SetNav = {
+  SHORT: [[/cuenta/i, 'Cuenta'], [/preferencias/i, 'General'], [/apariencia/i, 'Apariencia'], [/josi · voz/i, 'Voz'], [/voz en vivo/i, 'En vivo'], [/memoria de conv/i, 'Charlas'], [/compa/i, 'Personas'], [/memoria de josi/i, 'Memoria'], [/aprendi/i, 'Aprendido'], [/uso/i, 'Uso de IA'], [/calibrar/i, 'Calibrar y datos'], [/instalar/i, 'Ayuda']],
+  build() {
+    const g = $('#view > .grid2'); if (!g) return; const secs = [...g.children], nav = document.createElement('div'); nav.className = 'sec-nav';
+    nav.innerHTML = secs.map((s, i) => { const t = (s.querySelector('.card-h')?.textContent || '').trim(); return `<button data-sec="${i}">${esc((this.SHORT.find(x => x[0].test(t)) || [0, t])[1])}</button>`; }).join('');
+    g.classList.add('sec'); g.before(nav); const show = i => { App.setSec = i; secs.forEach((s, j) => s.classList.toggle('sec-on', j === i)); [...nav.children].forEach((b, j) => b.classList.toggle('on', j === i)); const b = nav.children[i]; if (b) nav.scrollLeft = b.offsetLeft - 60; };
+    nav.onclick = e => { const b = e.target.closest('[data-sec]'); if (b) { show(+b.dataset.sec); $('#view').scrollTop = 0; } }; show(Math.min(App.setSec ?? 1, secs.length - 1));
+  }
+};
 function renderView() {
   const v = $('#view');
   Fx.stop(); Replay.reset();
   destroyCharts();
   v.classList.toggle('fit', App.tab === 'live');
-  v.innerHTML = { live: viewLive, trips: viewTrips, routes: viewRoutes, diag: viewDiag, settings: viewSettings }[App.tab]();
+  v.innerHTML = pageHead() + { live: viewLive, trips: viewTrips, routes: viewRoutes, diag: viewDiag, settings: viewSettings }[App.tab]();
   if (App.tab === 'live') { bindSimPanel(); renderLiveValues(); if (App.transport?.kind === 'gps') GpsMode.mapInit(); if (!App.connected) { Fx.enter(v); Fx.tilt($('#heroCar')); } }
   if (App.tab === 'trips') bindTrips();
   if (App.tab === 'routes') bindRoutes();
   if (App.tab === 'diag') { bindDiag(); renderDiagLive(); }
-  if (App.tab === 'settings') bindSettings();
+  if (App.tab === 'settings') { bindSettings(); SetNav.build(); }
   updateTripBar();
 }
 let lastFrame = 0;
@@ -6045,7 +6489,7 @@ function frame(ts) {
   }
   Wave.draw();
   { const dr = ((App.connected && App.vals && App.vals.speed) || 0) > 5; if (dr !== App._drv) { App._drv = dr; document.body.classList.toggle('driving', dr); } const over = !!(S.speedLimit && App.connected && App.vals && App.vals.speed > S.speedLimit); if (over !== App._over) { App._over = over; document.body.style.setProperty('--amb', over ? '224,96,96' : ''); if (!over) document.body.style.removeProperty('--amb'); } }
-  const tb = document.getElementById('talkBtn'); if (tb) tb.classList.toggle('on', !!(Talk.wakeActive || App.listening || Live.on));
+  const tb = document.getElementById('talkBtn'); if (tb) tb.classList.toggle('on', !!(Talk.wakeActive || App.listening || Live.on)); const ob = document.getElementById('orbBtn'); if (ob) { ob.classList.toggle('wake', !!Talk.wakeActive); ob.classList.toggle('act', !!(App.listening || Live.on)); }
   requestAnimationFrame(frame);
 }
 async function tryAutoConnect() {
@@ -6089,7 +6533,7 @@ const Snd = {
   },
   moveInd(instant) {
     const nav = document.getElementById('tabs'), b = nav && nav.querySelector('button.on'); let ind = nav && nav.querySelector('.tab-ind');
-    if (!nav || !b) return; if (!ind) { ind = document.createElement('i'); ind.className = 'tab-ind'; nav.appendChild(ind); }
+    if (!nav || !b) return; if (ind) ind.style.opacity = b.offsetWidth ? '' : '0'; if (!b.offsetWidth) return; if (!ind) { ind = document.createElement('i'); ind.className = 'tab-ind'; nav.appendChild(ind); }
     const row = window.matchMedia('(max-height:600px) and (orientation:landscape) and (max-width:1000px)').matches;
     const w = row ? b.offsetWidth - 8 : 60, h = row ? b.offsetHeight - 8 : 34, x = b.offsetLeft + (b.offsetWidth - w) / 2, y = row ? b.offsetTop + 4 : b.offsetTop + 3;
     if (instant) ind.style.transition = 'none';
@@ -6149,7 +6593,7 @@ const Splash = {
 };
 function boot() {
   Splash.run(); document.body.classList.toggle('idle', !App.connState || App.connState === 'off');
-  $$('#tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  $$('#tabs button[data-tab]').forEach(b => b.onclick = () => setTab(b.dataset.tab)); $('#setBtn').onclick = () => setTab(App.tab === 'settings' ? 'live' : 'settings'); $('#orbBtn').onclick = () => { if (App.tab !== 'live') setTab('live'); $('#talkBtn').click(); };
   document.addEventListener('pointerdown', e => { const t = e.target.closest && e.target.closest('button,.pill,.item,summary,.seg button'); if (!t || t.disabled) return; if (!t.closest('#tabs')) Snd.play('tick'); }, true);
   applyTheme(); Snd.night(); setInterval(() => Snd.night(), 300000);
   try { navigator.storage?.persist?.(); } catch (e) {}
@@ -6159,7 +6603,7 @@ function boot() {
   $('#brandCar').src = CAR_IMG; Brand.applyHeader();
   $('#markBtn').onclick = markHazard;
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#josiStage')) $('#talkBtn').click(); });
-  $('#talkBtn').onclick = () => { if (!App.connected) { toast('Conecta primero el adaptador o la simulación'); return; } if (S.live) { Live.on ? Live.stop('manual') : Live.start(); return; } Talk.button(); };
+  $('#talkBtn').onclick = () => { if (S.live) { Live.on ? Live.stop('manual') : Live.start(); return; } Talk.button(); };
   document.addEventListener('pointerdown', () => { try { Voice.ctx && Voice.ctx.resume(); } catch (e) {} }, true);
   { let un = false; document.addEventListener('pointerdown', () => { if (un) return; un = true; try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }, true); }
   document.addEventListener('pointerdown', () => { if (Josi.pending) { const t = Josi.pending; Josi.pending = null; App.needTap = false; Josi.speak(t, true); } }, true);
@@ -6173,10 +6617,10 @@ function boot() {
   document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync); fsSync();
   $('#fsBtn').onclick = () => { const d = document; if (d.fullscreenElement) d.exitFullscreen?.().catch(() => {}); else d.documentElement.requestFullscreen?.().catch(() => toast('Pantalla completa no disponible aquí')); };
   $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' && !$('#sumOk')) closeModal(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && App.connected) requestWake(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (App.connected) requestWake(); Talk.resumeWake(); } else if (!App.connected) Talk.stopWake(); });
   if (navigator.usb) navigator.usb.addEventListener('disconnect', e => { if (App.transport?.kind === 'usb' && App.transport.dev === e.device) { toast('Adaptador USB desconectado'); disconnect(); } });
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (App.tab === 'trips' || App.tab === 'routes') renderView(); }, 250); });
-  setConn('off'); renderView(); requestAnimationFrame(frame);
+  setConn('off'); renderView(); requestAnimationFrame(frame); Talk.initMic();
   if (!S.welcomed) showWelcome();
 }
 window.App = App; window.showConnect = showConnect; window.closeModal = closeModal;

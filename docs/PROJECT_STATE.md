@@ -1,4 +1,4 @@
-# Estado del proyecto (v4.2)
+# Estado del proyecto (v4.3)
 - Web: `index.html` (~6000 líneas). Clases: `ELM327`, `FusionModel`/`SimTransport` (simulador), `UsbTransport`, `BleTransport`, `Trip`/`GpsTrip`, `Analyzer`. Vistas: viewLive/viewLiveGps, viewTrips, viewRoutes, viewDiag, viewSettings. Persistencia en localStorage (`ecodrive.*`); sync Drive opcional.
 - Android: Capacitor 6 (`app/`), plugin `JosiVoicePlugin` + `VoiceService`. CI en `.github/workflows/apk.yml`.
 - Sin verificar en dispositivo: OBD2 real, GPS real, APK. OBD2 por BLE/USB solo en Chrome; en el APK falta plugin Bluetooth nativo.
@@ -50,3 +50,10 @@
 - Marca personal (`Brand`, clave localStorage `josi.brand.v1`, NO se sincroniza ni va en el repositorio): el usuario elige una imagen; se reduce a 1600 px, se detecta el fondo y, si es liso, se recorta el logo con fondo transparente para la cabecera (`S.brandHdr`). Ajuste Cubrir/Contener.
 - Decisión: el logo de Ford NO está en el repositorio ni en la app distribuible (marca registrada; el producto será comercial). Cada usuario puede cargar su propia imagen en su aparato.
 - Cabecera limpia sin conexión (`body.idle`): oculta Bache, Iniciar viaje, GPS/Voz y reloj de viaje hasta conectar.
+## Bloque 11 (hecho) · v4.3
+- Voz: `WakeWord` («Hola/Oye/Buenos días Josi», saludo sin nombre, frases propias `S.wakePhrases`), escucha sin conexión (`S.wakeIdle`), `Brief.hi()` saludo con datos, `Talk.follow()` conversación seguida.
+- Herramientas (`Skills.T`, 17): tema, color, límite, ritmo de voz, precio, recordatorios, listas, navegar, pantallas, enseñar/olvidar órdenes, estado, códigos (solo lectura). Las usan el analizador local (`Skills.parse`), Gemini texto (`herramientas` en el JSON) y Gemini Live.
+- Memoria: `Notes`, `Remind`, `Cmds`, `Asks` (localStorage `josi.*.v1`); hechos sacados de las charlas (`S.learn`, omite temas sensibles `CVSENS`); casi duplicados se reemplazan. Notas y órdenes van en el respaldo y en la nube.
+- Celular (≤640 px): inicio `viewHero` con tarjeta de voz, dos diales, 4 lecturas, consumo, esfuerzo y viaje deslizables; barra flotante con botón Josi (`#orbBtn`), Ajustes en la cabecera (`#setBtn`) y por secciones (`SetNav`, ≤900 px); ventana de conexión inferior; `carStatus()` en Diagnóstico. CSS al final del bloque de estilos.
+- Modo noche ya no pisa el color de Classic ni Night Drive (solo aplica a Estándar).
+- Recordatorios y escucha funcionan solo con la app abierta en pantalla.

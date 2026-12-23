@@ -17,6 +17,7 @@ const r = await pg.evaluate(async () => {
   out['clearDTCs bloqueado por defecto'] = (await e.clearDTCs()) === false && !sent;
   S.allowClearDtc = true; out['clearDTCs con permiso'] = (await e.clearDTCs()) === true && sent; S.allowClearDtc = false;
   out['defecto allowClearDtc=false'] = DEFAULTS.allowClearDtc === false;
+  document.body.classList.add('night'); S.theme = 'classic'; applyTheme(); out['modo noche respeta el color del tema'] = getComputedStyle(document.body).getPropertyValue('--accent').trim() === '#f0a240'; S.nightAuto = false; document.body.classList.remove('night');
   const sim = App.transport; for (const th of ['luxury', 'sport', 'classic', 'nightdrive', 'estandar']) { S.theme = th; applyTheme(); out['tema ' + th] = document.body.dataset.theme === th && getComputedStyle(document.body).getPropertyValue('--accent').trim() === THEMES[th][2]; }
   out['cambio de tema no toca el transporte'] = App.transport === sim;
   for (const lv of ['off', 'premium', 'standard']) { S.anim = lv; applyTheme(); out['animación ' + lv] = document.body.dataset.anim === lv && (lv !== 'off' || Fx.reduced() === true); }
@@ -33,6 +34,7 @@ const r = await pg.evaluate(async () => {
   S.accent = 'malo'; applyTheme(); out['acento inválido se ignora'] = document.body.style.getPropertyValue('--accent') === ''; S.accent = ''; applyTheme();
   out['tipografía Barlow cargada'] = document.fonts.check('600 20px "Barlow Condensed"') && document.fonts.check('500 15px "Barlow"');
   setConn('sim'); const i1 = !document.body.classList.contains('idle'); setConn('off'); out['cabecera limpia sin conexión'] = i1 && document.body.classList.contains('idle'); 
+  setTab('settings'); await new Promise(r => setTimeout(r, 400)); out['ajustes por secciones'] = document.querySelectorAll('.sec-nav button').length === document.querySelectorAll('#view .grid2>*').length && document.querySelectorAll('.sec-on').length === 1; setTab('diag'); await new Promise(r => setTimeout(r, 400)); out['estado del auto presente'] = !!document.querySelector('#carHealth'); setTab('live'); await new Promise(r => setTimeout(r, 900));
   out['marca sin logo no cambia cabecera'] = (Brand.applyHeader(), !document.body.classList.contains('brand-custom'));
   const cn = App.connected, sv = App.vals.speed; App.connected = true; App.vals.speed = 60; await new Promise(r => setTimeout(r, 200));
   out['modo conducción (>5 km/h)'] = document.body.classList.contains('driving');

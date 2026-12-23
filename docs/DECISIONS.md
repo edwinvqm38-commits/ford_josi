@@ -3,3 +3,5 @@
 - Borrado de DTC (modo 04): desactivado por defecto, opt-in en Ajustes, no sincronizado entre equipos.
 - Consola OBD2: solo AT y modos 01,02,03,07,09,0A.
 - Logos de marcas (p. ej. Ford): no se incluyen en el repositorio ni en el APK; el usuario los carga en su aparato (Ajustes > Tu logo o imagen de inicio). Para Google Play se usa la marca Josi.
+- Editor de widgets: descartado por el usuario (Bloque 11); prioridad a diseño y voz.
+- Las herramientas de voz nunca escriben en el auto; `revisar_codigos` solo lee. Navegar muestra un botón a Maps, no abre nada solo.
