@@ -6242,7 +6242,7 @@ function viewSettings() {
     ${S.tankMark ? `<div class="f"><span>Gasolina que entró al llenar (${Units.volLabel()})</span><div style="display:flex;gap:8px"><input type="number" id="sReal" min="0" step="0.01" style="flex:1"><button class="btn primary" id="sCalc">Calcular</button></div></div>` : ''}
     <div class="card-h" style="margin-top:18px">Tus datos</div>
     <p class="muted" style="margin-top:0">Los viajes se guardan solo en esta tablet, en este navegador. Haz respaldos de vez en cuando.</p>
-    <div class="actions" style="justify-content:flex-start"><button class="btn" id="bCopy">Copiar respaldo</button>${inFrame ? '' : '<button class="btn" id="bDown">Descargar respaldo</button>'}<label class="btn" style="display:inline-flex;align-items:center">Importar<input type="file" id="bImp" accept=".json,application/json" hidden></label><button class="btn danger" id="bDel">Borrar todos los viajes</button></div>
+    <div class="actions" style="justify-content:flex-start"><button class="btn" id="bCopy">Copiar respaldo</button>${inFrame || NATIVE ? '' : '<button class="btn" id="bDown">Descargar respaldo</button>'}<button class="btn" id="bPaste">Pegar respaldo</button><label class="btn" style="display:inline-flex;align-items:center">Importar<input type="file" id="bImp" accept=".json,application/json" hidden></label><button class="btn danger" id="bDel">Borrar todos los viajes</button></div>
     <textarea id="bTxt" class="hidden" style="width:100%;height:120px;margin-top:8px;background:#0b0b0b;color:var(--ink2);border:1px solid var(--border);border-radius:10px;font:12px ui-monospace,monospace"></textarea>
   </section>
   <section class="card" style="grid-column:1/-1"><div class="card-h">Instalar y usar en el auto</div>
@@ -6403,18 +6403,21 @@ function bindSettings() {
   const backup = () => JSON.stringify({ app: 'EcoDrive', v: 2, exported: new Date().toISOString(), settings: Object.assign({}, S, { azKey: '', aiKey: '' }), trips: App.trips, places: Places.list, hazards: Hazards.list, memory: Memory.list, people: People.list, convo: Convo.d, notes: Notes.list, cmds: Cmds.list });
   $('#bCopy').onclick = async () => { const txt = backup(); try { await navigator.clipboard.writeText(txt); S.lastBackup = Date.now(); saveSettings(); toast('Respaldo copiado: pégalo en una nota o correo'); } catch (e) { const ta = $('#bTxt'); ta.classList.remove('hidden'); ta.value = txt; ta.select(); toast('Selecciona y copia el texto de abajo'); } };
   if ($('#bDown')) $('#bDown').onclick = () => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([backup()], { type: 'application/json' })); a.download = 'ecodrive-respaldo-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove(); S.lastBackup = Date.now(); saveSettings(); } catch (e) { toast('Descarga no disponible aquí: usa «Copiar respaldo»'); } };
-  $('#bImp').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { const j = JSON.parse(await f.text()); const ts = Array.isArray(j) ? j : j.trips; if (!Array.isArray(ts)) throw new Error('formato');
+  const restore = txt => {
+    try { const j = JSON.parse(txt), ts = Array.isArray(j) ? j : j.trips; if (!Array.isArray(ts)) throw new Error('formato');
       const ids = new Set(App.trips.map(t => t.id)); let n = 0; for (const t of ts) if (t && t.id && !ids.has(t.id)) { App.trips.push(t); n++; }
       if (Array.isArray(j.memory)) for (const m of j.memory) if (m && m.t) Memory.add(m.t, m.p);
       if (j.convo) { const c = Convo.merge(j.convo); if (c) toast(c + ' charla(s) recuperada(s)'); }
       if (Array.isArray(j.people)) for (const p of j.people) if (p && p.name) People.add(p.name, p.rel, p.nota);
       if (Array.isArray(j.notes)) for (const x of j.notes) if (x && x.t) Notes.add(x.t, x.l);
       if (Array.isArray(j.cmds)) for (const x of j.cmds) if (x && x.f && x.o && !Cmds.list.some(c => Cmds.cl(c.f) === Cmds.cl(x.f))) Cmds.add(x.f, x.o);
+      for (const [k, o] of [['places', Places], ['hazards', Hazards]]) if (Array.isArray(j[k])) { const have = new Set(o.list.map(x => x.id)), add = j[k].filter(x => x && x.id && !x.sim && !have.has(x.id)); if (add.length) { o.list.push(...add); o.save(); } }
+      if (j.settings) { for (const k of Cloud.SET) if (typeof j.settings[k] === typeof S[k] && j.settings[k] !== undefined) S[k] = j.settings[k]; saveSettings(); applyTheme(); } // solo preferencias: ni claves ni permiso de borrado de códigos
       App.trips.sort((a, b) => b.start - a.start); saveTrips(); toast(`${n} viaje(s) importado(s)`); re();
-    } catch (err) { errorBox('No se pudo importar', 'El archivo no es un respaldo válido de EcoDrive.'); }
+    } catch (err) { errorBox('No se pudo importar', 'El texto o archivo no es un respaldo completo de Josi. Si lo pegaste, revisa que no se haya cortado.'); }
   };
+  $('#bImp').onchange = async e => { const f = e.target.files[0]; if (f) restore(await f.text()); };
+  $('#bPaste').onclick = () => { const ta = $('#bTxt'); if (ta.classList.contains('hidden') || !ta.value.trim()) { ta.classList.remove('hidden'); ta.value = ''; ta.placeholder = 'Pega aquí tu respaldo y toca «Pegar respaldo» otra vez'; ta.focus(); } else restore(ta.value.trim()); };
   $('#bDel').onclick = async () => { if (await confirmBox('Borrar todos los viajes', `Se borrarán ${App.trips.length} viajes de esta tablet. No se puede deshacer.`, 'Borrar todo', true)) { App.trips = []; saveTrips(); re(); } };
 }
 

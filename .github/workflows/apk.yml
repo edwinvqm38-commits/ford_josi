@@ -51,13 +51,16 @@ jobs:
         id: key
         env:
           KS: ${{ secrets.JOSI_KEYSTORE_B64 }}
+          KP: ${{ secrets.JOSI_KEYSTORE_PASSWORD }}
+          KA: ${{ secrets.JOSI_KEY_ALIAS || 'josi' }}
         run: |
           # La llave de firma vive solo en los secretos del repositorio (nunca en el código).
           if [ -z "$KS" ]; then
             echo "::error::Falta el secreto JOSI_KEYSTORE_B64. Agrégalo en Settings > Secrets and variables > Actions."
             exit 1
           fi
-          echo "$KS" | base64 -d > $RUNNER_TEMP/josi.jks
+          echo "$KS" | tr -d '[:space:]' | base64 -d > $RUNNER_TEMP/josi.jks || { echo "::error::JOSI_KEYSTORE_B64 está incompleto: cópialo de nuevo."; exit 1; }
+          keytool -list -keystore $RUNNER_TEMP/josi.jks -storepass:env KP -alias "$KA" > /dev/null || { echo "::error::JOSI_KEYSTORE_PASSWORD no corresponde a JOSI_KEYSTORE_B64: usa los dos valores de la misma llave."; exit 1; }
           echo "file=$RUNNER_TEMP/josi.jks" >> $GITHUB_OUTPUT
 
       - name: Compilar APK
@@ -68,7 +71,7 @@ jobs:
           KEYSTORE_FILE: ${{ steps.key.outputs.file }}
           KEYSTORE_PASSWORD: ${{ secrets.JOSI_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.JOSI_KEY_ALIAS || 'josi' }}
-          KEY_PASSWORD: ${{ secrets.JOSI_KEY_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.JOSI_KEY_PASSWORD || secrets.JOSI_KEYSTORE_PASSWORD }}
         run: |
           chmod +x gradlew
           set +e
